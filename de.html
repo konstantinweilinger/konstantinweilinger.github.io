@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konstantin Weilinger Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: quiet white gallery after heinrichzaunschirm.com — centred name, image-led project grid, project pages read as 01 Process → 02 Final design */
+  --paper:#ffffff;
+  --ink:#1b1d22;
+  --muted:#6d717a;
+  --line:#e3e4e8;
+  --tint:#f3f4f6;
+  --accent:#2f3a8f;      /* RAL 5000-ish violet blue, shared by both projects */
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--body);font-weight:300;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+
+/* header */
+.site-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px clamp(16px,4vw,48px)}
+.site-head .name{grid-column:2;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.02em;text-decoration:none}
+.site-head nav{grid-column:3;justify-self:end;display:flex;gap:28px;font-size:16px}
+.site-head nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.site-head nav a:hover,.site-head nav a[aria-current="page"]{border-bottom-color:currentColor}
+
+main{min-height:70vh}
+.view{display:none}
+.view.active{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.narrow{max-width:760px}
+
+/* home */
+.hello{padding:48px 0 56px}
+.hello h1{font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:6px}
+.hello p{max-width:62ch;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.5vw,32px)}
+.tile{display:block;text-decoration:none}
+.tile .ph{aspect-ratio:7/5;overflow:hidden}
+.tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover .ph img{transform:scale(1.03)}
+.tile h3{font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-top:16px}
+.tile p{color:var(--muted);font-size:16px;margin:2px 0 0}
+.tile p.sx{font-size:14px;line-height:1.5;margin-top:10px;color:var(--ink)}
+.tile p.sx.st{color:var(--muted);margin-top:8px}
+.tile.soon .ph{display:grid;place-items:center;border:1px dashed var(--line);background:none}
+.tile.soon .ph span{color:var(--muted);font-size:15px}
+.tile.upcoming{cursor:pointer}
+.tile.upcoming .ph{position:relative}
+.tile.upcoming .badge{position:absolute;left:14px;top:14px;background:#fff;color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:88px 0 24px;border-bottom:1px solid var(--line)}
+.focus h4{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.focus p{font-size:16px;color:var(--muted);margin:0}
+
+/* project page */
+.p-head{padding:40px 0 32px}
+.p-head h1{font-size:clamp(40px,7vw,84px);font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.p-head .sub{font-size:22px;margin-top:12px;max-width:44ch}
+.full{width:100%}
+.full img{width:100%;height:auto}
+.intro{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,5vw,72px);padding:56px 0 40px}
+.intro .meta{font-size:15px;color:var(--muted)}
+.intro .meta dt{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:14px}
+.intro .meta dd{margin:2px 0 0}
+.q{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.35;border-left:3px solid var(--accent);padding-left:18px;margin:28px 0 0}
+
+.marker{display:flex;align-items:baseline;gap:20px;padding:72px 0 8px;border-top:1px solid var(--line);margin-top:48px}
+.marker .no{font-family:var(--display);font-weight:800;font-size:56px;line-height:1;color:var(--accent)}
+.marker h2{font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.marker a{margin-left:auto;font-size:15px;color:var(--muted)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.steps a{font-size:14px;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.steps a:hover{border-color:var(--ink)}
+
+.step{padding:48px 0 8px}
+.step .kicker{font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.step h3{font-size:32px;font-weight:800;margin:6px 0 18px}
+.block{padding:28px 0}
+.block h4{font-size:20px;font-weight:600;margin-bottom:8px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,32px)}
+.cols5{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,20px)}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+figure{margin:0}
+figure img{width:100%;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.crop{aspect-ratio:4/3;overflow:hidden}
+.crop img{width:100%;height:100%;object-fit:cover}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+ul.clean li b{font-weight:600}
+.card{border-top:2px solid var(--ink);padding:14px 0 6px}
+.card h5{font-family:var(--display);font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.card p{font-size:16px;margin:0}
+.verdict{display:inline-block;font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;margin-top:10px;border:1px solid var(--muted);color:var(--muted)}
+.verdict.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.statement{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.4vw,38px);line-height:1.2;max-width:26ch;padding:24px 0}
+.num{font-variant-numeric:tabular-nums}
+.swatch{display:flex;align-items:center;gap:12px;font-size:15px;padding:6px 0}
+.swatch i{width:34px;height:34px;display:inline-block}
+.note{border-left:3px solid var(--accent);padding:18px 22px;font-size:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:clamp(16px,3vw,40px);margin-top:28px}
+.phones img{border-radius:28px;box-shadow:0 12px 32px rgba(27,29,34,.14);background:none}
+.phones figcaption{text-align:center}
+.arrowed{position:relative}
+.arrowed svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1460/882;pointer-events:none}
+.tall{aspect-ratio:3/4;overflow:hidden}
+.tall img{width:100%;height:100%;object-fit:cover}
+.prod{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center}
+.prod img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:none}
+.concepts{align-items:stretch}
+.concepts>.card{display:flex;flex-direction:column}
+.concepts figure img{aspect-ratio:16/10;object-fit:contain}
+.concepts .verdict{margin-top:auto;align-self:flex-start}
+.concepts p{margin-bottom:12px}
+.concepts .dropped{transition:opacity .6s ease,filter .6s ease;outline-offset:6px}
+.concepts .dropped.dim{opacity:.35;filter:grayscale(1)}
+.concepts .dropped.dim:hover,.concepts .dropped.dim:focus-within{opacity:1;filter:none}
+.with-logo{display:flex;align-items:center;gap:.25em}
+.with-logo img{height:.95em;width:auto}
+.tools{font-size:19px;max-width:none}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px}
+.prods figcaption{font-size:14px}
+.prod .ico{width:100%;max-width:200px;height:auto;aspect-ratio:8/7;object-fit:contain;margin:0 auto;display:block;background:none}
+.mkt{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.mkt h4{margin:0}
+.mkt-icons{display:flex;gap:22px;flex-wrap:wrap}
+.mkt-icons figure{margin:0;width:96px;text-align:center}
+.mkt-icons img{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 6px}
+.mkt-icons figcaption{font-size:12px;color:var(--muted);line-height:1.3;margin-top:4px}
+.prods4{grid-template-columns:repeat(4,1fr) !important}
+@media (max-width:760px){.prods4{grid-template-columns:repeat(2,1fr) !important}}
+.ph.brand{display:block;background:none}
+.ph.brand{transition:transform .6s ease}
+.tile:hover .ph.brand span{transform:scale(1.03)}
+.ph.brand span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:#f2f4f4;transition:transform .6s ease;color:#009999;font-family:var(--display);font-weight:700;font-size:clamp(40px,5.2vw,72px);letter-spacing:.04em}
+.phones.mock img{box-shadow:none !important;border-radius:0 !important;background:none}
+.phones.mock{grid-template-columns:repeat(6,minmax(0,130px)) !important;gap:20px}
+.phones.scr{grid-template-columns:repeat(4,minmax(0,230px)) !important;justify-content:center !important;gap:36px}
+.phones.scr img{border-radius:18px}
+@media (max-width:760px){.phones.scr{grid-template-columns:repeat(2,minmax(0,150px)) !important}.phones.mock{grid-template-columns:repeat(3,minmax(0,100px)) !important}}
+.prop{list-style:none;margin:8px 0 0;padding:0;font-size:14px;line-height:1.45}
+.prop li{padding:3px 0;border-top:1px solid var(--line,#e4e5e8)}
+@media (max-width:1000px){.prods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.prods{grid-template-columns:repeat(2,1fr)}}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.heroes button{all:unset;cursor:pointer;position:relative;z-index:1;transition:transform .45s ease}
+.heroes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.heroes img{width:100%;height:auto;display:block;filter:grayscale(.85);opacity:.7;transition:filter .45s ease,opacity .45s ease}
+.heroes button:hover img,.heroes button[aria-pressed="true"] img{filter:none;opacity:1}
+.heroes button[aria-pressed="true"]{transform:scale(1.25);z-index:3}
+.heroes.has-active button[aria-pressed="false"] img{opacity:.35}
+@media (hover:none){.heroes img{filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.heroes button,.heroes img{transition:none}}
+.lever-demo{position:relative;user-select:none;touch-action:pan-y}
+.lever-demo img{width:100%;height:auto;display:block}
+.lever-demo .ld-up{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.lever-demo.up .ld-up{opacity:1}
+.ld-knob{position:absolute;top:48.7%;left:70.6%;width:5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.9);background:transparent;cursor:grab;transition:left .35s ease;box-shadow:0 0 0 0 rgba(47,58,143,.5);animation:ldpulse 2s ease-out infinite}
+.ld-knob:active{cursor:grabbing}
+.ld-knob:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lever-demo.up .ld-knob{left:79.6%}
+.lever-demo.dragging .ld-knob{transition:none;animation:none}
+.lever-demo.touched .ld-knob{animation:none}
+.ld-state{position:absolute;left:16px;bottom:14px;font-size:14px;color:var(--muted)}
+@keyframes ldpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.ld-knob,.lever-demo .ld-up{transition:none;animation:none}}
+.kmarks,.klegend{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.kscrub.done .kmarks,.kscrub.done .klegend{opacity:1}
+.kscrub.done .kmarks{pointer-events:none}
+.kmark{all:unset;position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:transparent;border:1.2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:11px;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff;cursor:pointer;pointer-events:auto;animation:kpulse 2.2s ease-out infinite;box-sizing:border-box}
+.kmark:hover,.kmark[aria-expanded="true"]{background:var(--ink);color:#fff;text-shadow:none;animation:none}
+.kmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes kpulse{0%{box-shadow:0 0 0 0 rgba(27,29,34,.35)}70%{box-shadow:0 0 0 7px rgba(27,29,34,0)}100%{box-shadow:0 0 0 0 rgba(27,29,34,0)}}
+.kpop{position:absolute;width:260px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(27,29,34,.15);padding:14px 16px 12px;font-size:14px;line-height:1.45;z-index:5;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;pointer-events:none}
+.kpop.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease;pointer-events:auto}
+.kpop h5{font-family:var(--display);font-size:14px;font-weight:800;margin:0 0 4px}
+.kpop p{margin:0 0 6px}
+.kpop .mat{color:var(--muted);font-size:13px;margin:0}
+.kpop button{all:unset;position:absolute;right:10px;top:8px;cursor:pointer;font-size:16px;color:var(--muted)}
+.klegend li{pointer-events:auto;cursor:pointer}
+.klegend li:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.kmark{animation:none}}
+.klegend{inset:auto;list-style:none;margin:0;padding:0;font-size:clamp(15px,1.3vw,18px);line-height:1.55}
+.klegend li{white-space:nowrap}
+.klegend li b{font-family:var(--display);font-weight:800;display:inline-block;min-width:26px}
+.klegend-m{display:none;list-style:none}
+@media (max-width:760px){.klegend{display:none}.klegend-m{display:grid}}
+.kscrub.editing .kmarks{opacity:1;pointer-events:auto}
+.kscrub.editing .kmark{cursor:move;animation:none}
+.kedit{position:absolute;right:16px;bottom:16px;width:280px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(27,29,34,.15);padding:12px;font-size:13px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.kedit textarea{font:12px/1.4 ui-monospace,monospace;width:100%;resize:none}
+.kedit button{background:var(--ink);color:#fff;border:0;padding:8px;cursor:pointer;font:inherit}
+.arrowed .ah{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--accent);background:rgba(255,255,255,.7);cursor:move;touch-action:none;z-index:3}
+.arrowed .ah.c{border-style:dashed}
+.aedit{position:fixed;right:16px;bottom:16px;width:280px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(27,29,34,.15);padding:12px;font-size:13px;display:flex;flex-direction:column;gap:6px;z-index:50}
+.aedit textarea{font:12px/1.4 ui-monospace,monospace;width:100%;resize:none}
+.aedit button{background:var(--ink);color:#fff;border:0;padding:8px;cursor:pointer;font:inherit}
+.pb-demo{position:relative;user-select:none;touch-action:pan-y;aspect-ratio:1800/1012;overflow:hidden}
+.pb-demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.pb-demo img.on{opacity:1}
+.pb-knob,.pb-grip{all:unset;position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:grab;box-sizing:border-box;touch-action:none}
+.pb-knob{left:70.8%;top:53.4%;width:14%;aspect-ratio:1;border:2px solid rgba(255,255,255,.9);animation:ldpulse 2s ease-out infinite;display:grid;place-items:center}
+.pb-knob svg{width:64%;height:64%;transition:transform .1s linear;overflow:visible}
+.pb-grip{width:4.2%;aspect-ratio:1;border:2px solid var(--ink);background:rgba(255,255,255,.35);display:none;animation:kpulse 2.2s ease-out infinite;transition:left .35s ease,top .35s ease}
+.pb-demo.stage2 .pb-grip{display:block}
+.pb-demo.stage2 .pb-knob,.pb-demo.opened .pb-knob{display:none}
+.pb-demo.dragging .pb-grip{transition:none;animation:none}
+.pb-knob:focus-visible,.pb-grip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pb-reset{all:unset;position:absolute;right:16px;bottom:14px;font-size:14px;color:var(--muted);cursor:pointer;display:none}
+.pb-reset:hover{color:var(--accent)}
+#pbDemo:not(.stage2) .pb-state{color:#fff;text-shadow:0 0 4px rgba(0,0,0,.4)}
+.pb-demo.stage2 .pb-reset{display:block}
+@media (prefers-reduced-motion:reduce){.pb-demo img,.pb-grip{transition:none}.pb-knob,.pb-grip{animation:none}}
+.bin-demo .bin-latch{display:block;left:50.6%;top:56.7%}
+.bin-demo .bin-grip{display:block;left:50.6%;top:56.7%}
+.bin-demo.stage2 .bin-latch{display:none}
+.bin-demo.stage2 .bin-grip{display:block}
+.bin-demo.done .bin-grip{display:none}
+.bin-demo .pb-state{color:var(--muted);text-shadow:none}
+.bin-demo .pb-reset{display:none}
+.bin-demo.done .pb-reset{display:block}
+.bat-callouts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bat-callouts .bco{opacity:0;transition:opacity .35s ease}
+.bat-callouts polyline{fill:none;stroke:var(--ink);stroke-width:1.4}
+.bat-callouts .bco{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+.bat-callouts circle{fill:var(--ink)}
+.bat-callouts text{font-family:var(--body);font-size:26px;fill:var(--ink)}
+#batDemo[data-state="out"] .bco-out,#batDemo[data-state="in"] .bco-in{opacity:1}
+#batDemo .bat-grip{display:none;left:38.3%;top:46.5%;border-color:#fff;background:rgba(255,255,255,.2)}
+#batDemo .bat-release{display:none;left:38.5%;top:41.9%;width:3.2%;border-color:#fff;background:rgba(255,255,255,.15)}
+#batDemo[data-state="out"] .bat-grip{display:block}
+#batDemo[data-state="in"] .bat-release{display:block}
+#batDemo .pb-state{color:var(--muted);text-shadow:none}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+#batDemo .bat-grip,#batDemo .bat-release{width:2.4% !important;min-width:14px;border-width:1.5px !important;border-color:rgba(255,255,255,.75) !important;background:rgba(255,255,255,.12) !important;animation:wpulse 2.2s ease-out infinite !important}
+@media (max-width:760px){.bat-callouts text{font-size:40px}}
+
+.mill-row{display:flex;gap:24px;justify-content:center;align-items:flex-start;margin-top:16px;flex-wrap:wrap}
+.mill-row figure{margin:0;width:fit-content}
+.mill-row img{height:360px;width:auto;display:block}
+.mill-row figcaption{width:0;min-width:100%}
+@media (max-width:760px){.mill-row img{height:auto;width:100%}.mill-row figure{width:100%}}
+.wc-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.bat-h{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--accent);background:rgba(255,255,255,.8);cursor:move;touch-action:none;z-index:6;display:none}
+.bat-h.lab{border-style:dashed}
+#batDemo.editing .bat-h.on{display:block}
+#batDemo.editing .pb-grip{opacity:.4}
+.ui-row{display:grid;grid-template-columns:2.048fr 1fr 1fr 1fr;gap:20px;align-items:start;margin-top:16px}
+.ui-row figure{margin:0}
+.ui-row img{width:100%;height:auto;display:block}
+.ui-row figure:not(.ui-render) img{box-shadow:0 6px 24px rgba(27,29,34,.12)}
+@media (max-width:900px){.ui-row{grid-template-columns:1fr 1fr 1fr}.ui-row .ui-render{grid-column:1/-1}}
+.bubbles{align-items:start;padding-bottom:22px}
+.bubble{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:22px 24px;font-family:var(--display);font-size:20px;line-height:1.35;font-weight:500;color:var(--ink)}
+.bubble::before{content:"";position:absolute;left:32px;bottom:-18px;border-width:18px 16px 0 0;border-style:solid;border-color:var(--ink) transparent transparent transparent}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-14px;border-width:15px 12px 0 0;border-style:solid;border-color:#fff transparent transparent transparent}
+.ia-row{display:grid;grid-template-columns:1.242fr 1.05fr;gap:24px;margin-top:24px;align-items:start}
+.ia-row figure{margin:0}
+@media (max-width:760px){.ia-row{grid-template-columns:1fr}}
+.adj-stage{position:relative;aspect-ratio:2120/1920;overflow:hidden}
+.adj-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.adj-stage img.on{opacity:1}
+.tray-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}
+.tray-grid img{width:100%;height:auto;display:block}
+@media (max-width:760px){.tray-grid{grid-template-columns:1fr}}
+.adj-hot{all:unset;position:absolute;transform:translate(-50%,-50%);width:3.4%;min-width:16px;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:1.5px solid rgba(27,29,34,.55);background:rgba(255,255,255,.35);cursor:pointer;animation:kpulse 2.2s ease-out infinite;transition:left .45s ease,top .45s ease;z-index:2}
+.adj-hot:hover{background:rgba(255,255,255,.75);border-color:var(--ink)}
+.adj-hot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.adj-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.adj-btns button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:8px 14px;font-size:14px}
+.adj-btns button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.adj-btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.big-bubble{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:48px;padding:34px 12px;margin-bottom:34px}
+.big-bubble p{margin:0;padding:0 28px;font-size:21px}
+.big-bubble p+p{border-left:1px solid var(--line)}
+.big-bubble::before{left:70px;bottom:-30px;border-width:30px 26px 0 0}
+.big-bubble::after{left:72px;bottom:-25px;border-width:26px 21px 0 0}
+@media (max-width:760px){.big-bubble{grid-template-columns:1fr;gap:16px;border-radius:32px}.big-bubble p+p{border-left:0;border-top:1px solid var(--line);padding-top:16px}}
+.ergo{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.ergo figure{margin:0}
+@media (max-width:760px){.ergo{grid-template-columns:1fr;gap:16px}}
+nav a.lang{border:1px solid var(--line);padding:2px 8px;font-size:13px;letter-spacing:.04em}
+nav a.lang:hover{border-color:var(--ink)}
+figcaption .src{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.placeholder{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:1px dashed #c8cad0;color:var(--muted);font-size:16px;padding:20px}
+
+/* exploded scrub */
+.scrub{height:340vh;position:relative;margin:24px 0}
+.scrub .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#e7e5ea;overflow:hidden}
+.scrub canvas{width:100%;height:100%;object-fit:cover;display:block}
+.callouts{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.scrub.done .callouts{opacity:1}
+svg.callouts{width:100%;height:100%}
+svg.callouts line{stroke:#1b1d22;stroke-width:.6;opacity:.8}
+svg.callouts circle{fill:#1b1d22;stroke:none}
+.co{position:absolute;width:150px;font-size:13px;line-height:1.3;color:var(--ink);transform:translateX(-50%)}
+.co.top{transform:translate(-50%,-100%);padding-bottom:6px}
+.co.bot{padding-top:6px}
+.co b{font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink);margin-right:5px}
+@media (max-width:760px){.co span{display:none}.co{width:auto}}
+.legend-m{display:none}
+@media (max-width:760px){.legend-m{display:grid}.blegend{display:none}}
+.scrub:not(.done) #callText .kmark{pointer-events:none}
+.bpop h5{padding-right:18px}
+.blegend{position:absolute;opacity:0;transition:opacity .4s ease;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.scrub.done .blegend{opacity:1}
+.scrub:not(.done) .blegend li{pointer-events:none}
+.blegend li.hl{color:var(--accent)}
+.blegend li:last-child{grid-column:3}
+.bpop.open{pointer-events:none}
+.bpop.open.pinned{pointer-events:auto}
+.scrub.editing #callText{opacity:1}
+.scrub.editing #callText .kmark{pointer-events:auto;cursor:move;animation:none}
+.spin{position:relative;cursor:grab;user-select:none;touch-action:pan-y}
+.spin img{width:100%;height:auto}
+.spin-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.spin-btn:hover{border-color:var(--ink)}
+.spin-btn.prev{left:16px}.spin-btn.next{right:16px}
+.spin-deg{position:absolute;left:16px;bottom:14px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.spin-dots{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.spin-dots button{width:9px;height:9px;border-radius:5px;border:0;padding:0;background:var(--line);cursor:pointer}
+.spin-dots button[aria-current="true"]{background:var(--accent)}
+.scrub .lbl{position:absolute;left:clamp(16px,4vw,48px);bottom:28px;color:#1b1d22;font-size:15px;background:rgba(255,255,255,.75);padding:6px 12px}
+
+.others{padding:72px 0 24px;border-top:1px solid var(--line);margin-top:72px}
+.others h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:24px}
+
+/* about */
+.about-top{display:grid;grid-template-columns:minmax(0,820px) minmax(220px,320px);gap:clamp(24px,5vw,72px);padding:40px 0 24px;align-items:start}
+.about-top .me{margin:0}.about-top .me img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px}
+@media (max-width:760px){.about-top{grid-template-columns:1fr}.about-top .me{max-width:320px}}
+.about-top h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+.about-top p{font-size:19px}
+.sec{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+.sec>h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:28px}
+.cv{display:grid;grid-template-columns:170px 1fr;gap:6px 32px}
+.cv .when{font-size:15px;color:var(--muted);padding-top:3px}
+.cv .what{padding-bottom:24px}
+.cv .what b{font-weight:600;display:block;font-size:18px}
+.cv .what span{color:var(--muted);font-size:16px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 56px}
+.skills h3{font-size:19px;font-weight:600;margin-bottom:4px}
+.skills p{font-size:16px;color:var(--muted);margin:0}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.sw div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:9px 0;font-size:16px}
+.sw div span:last-child{color:var(--muted);text-align:right}
+.contact{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:600}
+
+.site-foot{padding:56px clamp(16px,4vw,48px) 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .grid,.intro,.cols2,.about-top,.skills,.sw{grid-template-columns:1fr}
+  .cols3,.focus{grid-template-columns:1fr}
+  .cols4,.cols5{grid-template-columns:repeat(2,1fr)}
+  .phones{grid-template-columns:repeat(2,minmax(0,220px))}
+  .cv{grid-template-columns:1fr}
+  .cv .what{padding-bottom:18px}
+  .site-head{grid-template-columns:1fr auto}
+  .site-head .name{grid-column:1}
+  .site-head nav{grid-column:2;gap:18px}
+  .marker .no{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile .ph img{transition:none}
+  .scrub{height:auto}
+  .scrub .stick{position:relative;height:auto;aspect-ratio:16/9}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="name" href="#home">Konstantin Weilinger</a>
+  <nav aria-label="Main">
+    <a href="#home" data-nav="home">Projekte</a>
+    <a href="#about" data-nav="about">Über mich</a>
+    <a class="lang" href="index.html" onclick="this.href='index.html'+location.hash">EN</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+  <div class="wrap">
+    <div class="grid">
+      <a class="tile" href="#bruxy">
+        <div class="ph"><img src="img/b/cover.jpg" alt="Bruxy in-ear device, white shell with blue chassis and orange adjustment wheel"></div>
+        <h3>Bruxy</h3>
+        <p>In-Ear-Biofeedback gegen nächtliches Zähneknirschen, in Kooperation mit der Charité Berlin</p>
+      </a>
+      <a class="tile" href="#sweeper">
+        <div class="ph"><img src="img/k/rot3/045.jpg" alt="Violet-blue push sweeper with aluminium handle and side brushes"></div>
+        <h3>Kehrmaschine</h3>
+        <p>Staubabsaugende Kehrmaschine ohne Akku</p>
+      </a>
+      <a class="tile" href="#wheelchair">
+        <div class="ph"><img src="img/r/tile_side2.jpg" alt="Fully electric wheelchair from the side"></div>
+        <h3>Elektrorollstuhl</h3>
+        <p>Elektrorollstuhl mit wechselbarem Akku</p>
+      </a>
+      <a class="tile" href="#handle">
+        <div class="ph"><img src="img/w/final.jpg" alt="CNC-milled wooden handle"></div>
+        <h3>Holzgriff</h3>
+        <p>CNC-Frässtudie auf der Roland MDX-40</p>
+      </a>
+      <a class="tile upcoming" href="#gegenprobe">
+        <div class="ph brand"><span>SIEMENS</span></div>
+        <h3>Gegenprobe</h3>
+        <p>Shaping the future in Kooperation mit Siemens</p>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ BRUXY ============ -->
+<article class="view" id="v-bruxy">
+  <div class="wrap">
+    <header class="p-head">
+      <h1 class="with-logo">Bruxy<img src="img/b/logo.png" alt="Bruxy logo"></h1>
+      <p class="sub">Intelligentes In-Ear-Biofeedback, das nächtliches Zähneknirschen lindert, ohne dich zu wecken.</p>
+    </header>
+  </div>
+  <div class="full"><img src="img/b/sleep_bruxy.jpg" alt="Person sleeping on her side, wearing Bruxy in the ear"></div>
+
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p>Bruxismus ist das meist unbewusste Pressen und Knirschen mit den Zähnen, tagsüber und nachts. Es hilft dem Körper, Stress abzubauen, nutzt aber mit der Zeit die Zähne ab und verursacht Kieferschmerzen. Schienen schützen nur passiv. Biofeedback wirkt aktiv: Sensoren erkennen das Pressen, und ein sanfter Reiz lässt den Muskel locker.</p>
+        <p>Bruxy misst dort, wo es zuerst passiert: im Ohr. Beim Pressen verengt sich der Gehörgang. Ein Drucksensor in einer weichen Silikonschale erfasst das, und ein winziger Motor antwortet mit einer Vibration, die den Kiefer entspannt, ohne den Schlaf zu stören. Eine begleitende App macht aus den Daten der Nacht Fortschritte und Übungen für den Tag.</p>
+      </div>
+      <dl class="meta">
+        <dt>Kontext</dt><dd>Designprojekt 2 „Under Pressure“, HTW Berlin, Sommersemester 2026</dd>
+        <dt>Dauer</dt><dd>7 Wochen</dd>
+        <dt>Status</dt><dd>Konzept: Es müsste noch weiterentwickelt und mit Nutzer:innen getestet werden</dd>
+        <dt>Team</dt><dd>Lina Al-Assad &amp; Konstantin Weilinger</dd>
+        <dt>Betreuung</dt><dd>Prof. Pelin Celik</dd>
+        <dt>Partner</dt><dd>Charité Berlin, Univ.-Prof. Dr. med. dent. Sameh Attia</dd>
+        <dt>Wettbewerb</dt><dd>Eingereicht beim 13. VDI-Wettbewerb „Mensch und Technik“ 2026</dd>
+        <dt>Mein Fokus</dt><dd>Recherche, Konzept, CAD, Mechanik, Renderings</dd>
+      </dl>
+    </div>
+
+    <!-- 01 PROCESS -->
+    <div class="marker" id="bruxy-process">
+      <span class="no">01</span><h2>Prozess</h2>
+      <a href="#bruxy" data-jump="bruxy-final">Zum Ergebnis ↓</a>
+    </div>
+    <nav class="steps" aria-label="Process steps">
+      <a href="#bruxy" data-jump="bx-s1">1 Recherche &amp; Nutzer:innen</a>
+      <a href="#bruxy" data-jump="bx-s2">2 Ideen &amp; Entscheidung</a>
+      <a href="#bruxy" data-jump="bx-s3">3 Mechanik &amp; Machbarkeit</a>
+    </nav>
+
+    <section class="step" id="bx-s1">
+      <div class="kicker">Schritt 1 von 3</div>
+      <h3>Recherche &amp; Nutzer:innen</h3>
+      <div class="narrow">
+        <div>
+          <p>Nach einem Vortrag von Prof. Attia an der Charité haben wir uns Stress, Therapie und Markt angesehen. Bestehende Geräte messen an der Schläfe (GrindCare, elektrischer Mikroimpuls), mit einem Stirnband (Jawsense, Vibration, nur Wellness) oder beruhigen den ganzen Körper über den Vagusnerv (Nurosym). Klinische Studien zeigen, dass sanfte Vibration im Schlaf Bruxismus reduziert, ohne den Schlaf zu stören. Das wurde die wissenschaftliche Grundlage unseres Konzepts.</p>
+          <p>Danach haben wir unsere Design-Sponsorin Katja interviewt (28, Berlin, arbeitet vor der Kamera) und ihre Geschichte in psychologische Bedürfnisse übersetzt.</p>
+        </div>
+
+      </div>
+
+      <div class="block cols3">
+        <div class="card"><h5>Körper</h5><p>Linderung des dumpfen Kieferschmerzes, Schutz der abgenutzten Schneidezähne und weiter auf der Seite schlafen können.</p></div>
+        <div class="card"><h5>Autonomie</h5><p>Unter 15 Minuten am Tag, passt in bestehende Routinen wie die Hautpflege.</p></div>
+        <div class="card"><h5>Kompetenz</h5><p>Klares, direktes Feedback, dass sie die Übungen richtig macht.</p></div>
+        <div class="card"><h5>Verbundenheit</h5><p>Ernst genommen werden wie in der Zahnarztpraxis und von anderen mit demselben Problem hören.</p></div>
+        <div class="card"><h5>Methoden</h5><p>Nutzerinterview, Bedürfnisanalyse, How Might We, User Journey, MoSCoW-Priorisierung.</p></div>
+      </div>
+      <p class="q block narrow" style="margin-top:56px">Wie können wir eine möglichst komfortable Lösung schaffen, die intuitiv ist, sich mühelos in den Alltag einfügt und Betroffene spürbar entlastet?</p>
+
+    </section>
+
+    <section class="step" id="bx-s2">
+      <div class="kicker">Schritt 2 von 3</div>
+      <h3>Ideen &amp; Entscheidung</h3>
+      <p class="narrow">Wir haben uns für Schlafbruxismus entschieden. Dort sind Leidensdruck und Innovationspotenzial am größten. Bestehende „Ohroliven“ für In-Ear-Biofeedback brauchen teure individuelle Abdrücke. Unser Ziel war ein universelles Gerät, das sich jedem Gehörgang anpasst und die ganze Nacht bequem bleibt.</p>
+
+      <div class="block">
+        <div class="narrow" style="margin-bottom:16px"><h4>Formfindung</h4></div>
+        <figure><img src="img/b/final_sketches.jpg" alt="Sketch sheet: in-ear forms in ears, inflate and deflate studies, tips in three sizes" loading="lazy"></figure>
+        <div class="cols2" style="margin-top:16px">
+          <div><h4>Wechselbare Aufsätze</h4><p>Eine untersuchte Alternative: ein Körper mit aufsteckbaren Aufsätzen in verschiedenen Größen, wie bei Earbuds.</p></div>
+          <div><h4>Aufpumpen &amp; ablassen</h4><p>Die erste Visualisierung der selbstanpassenden Idee: eine weiche Kammer im Gehörgang, die wächst und schrumpft, bis sie passt.</p></div>
+        </div>
+      </div>
+
+      <figure class="block"><img src="img/b/moodboard_final.jpg" alt="Moodboard with soft pastel colours, matte textures and transparent in-ear products" loading="lazy"><figcaption>Moodboard: sanfte Pastelltöne, matte und transluzente Oberflächen, nichts, was nach Krankenhaus aussieht.</figcaption></figure>
+
+    </section>
+
+    <section class="step" id="bx-s3">
+      <div class="kicker">Schritt 3 von 3</div>
+      <h3>Mechanik &amp; Machbarkeit</h3>
+      <div>
+        <div class="narrow" style="margin-bottom:20px">
+          <h4>Selbstanpassende Passform</h4>
+          <p>Ein Rastrad außen dreht einen Feingewindestift. Der Stift schiebt eine Kanüle nach vorne, die ein biokompatibles Gel zwischen zwei dünne LSR-Schalen verdrängt. Weil sich das Gel isostatisch verhält, legt sich die Schale gleichmäßig an den individuellen Gehörgang an. Den Druck stellt man selbst ein.</p>
+        </div>
+        <div class="cols3" style="grid-template-columns:repeat(3,1fr)">
+          <figure><img style="aspect-ratio:1.4;object-fit:cover;width:100%" src="img/b/mech1.jpg" alt="Section: cannula retracted" loading="lazy"></figure>
+          <figure><img style="aspect-ratio:1.4;object-fit:cover;width:100%" src="img/b/mech3.jpg" alt="Section: cannula half way, gel starts to fill the tip" loading="lazy"></figure>
+          <figure><img style="aspect-ratio:1.4;object-fit:cover;width:100%" src="img/b/mech2.jpg" alt="Section: cannula forward, tip fully filled" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="block">
+        <div class="cols2">
+          <figure><img src="img/b/ear_deflate.jpg" alt="Section of the ear canal, Bruxy tip deflated" loading="lazy"><figcaption>Abgelassen: Der Aufsatz gleitet leicht hinein.</figcaption></figure>
+          <figure><img src="img/b/ear_inflate.jpg" alt="Section of the ear canal, Bruxy tip inflated" loading="lazy"><figcaption>Aufgepumpt: Der Aufsatz füllt den Gehörgang und dichtet ihn gleichmäßig ab.</figcaption></figure>
+        </div>
+        <figcaption>Passformprüfung in einem geschnittenen Gehörgang.</figcaption>
+      </div>
+      <div class="block cols2" style="align-items:center">
+        <figure><img src="img/b/arduino.jpg" alt="Arduino prototype: stretch sensor and coin vibration motor on a breadboard, an ear model with a printed pod" loading="lazy" style="max-height:620px;width:auto;max-width:100%;margin:0 auto;display:block"></figure>
+        <div>
+          <h4>Prototyp zur Veranschaulichung</h4>
+          <p>Um das Prinzip zu zeigen, haben wir einen einfachen Prototyp gebaut: einen Dehnungssensor und einen Knopfvibrationsmotor, verbunden mit einem Arduino. Er veranschaulicht die Idee und ist nicht die finale Elektronik.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="scrub" id="scrub" aria-label="Exploded view of Bruxy, scroll to take it apart">
+    <div class="stick">
+      <canvas id="scrubCanvas" width="1600" height="900"></canvas>
+      <div class="callouts" id="callText"></div>
+      <div class="kpop bpop" id="bPop" role="dialog" aria-live="polite"><button type="button" aria-label="Close">×</button><h5></h5><p></p><p class="mat"></p></div>
+      <ol class="klegend blegend" id="bLegend"></ol>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="clean legend-m cols2" id="legendM" style="margin-top:16px"></ul>
+
+    <section class="block">
+      <h4>Bajonett-Aufsatz</h4>
+      <div class="cols2" style="margin-top:12px">
+        <figure class="arrowed">
+          <img src="img/b/lock_open_c.jpg" alt="In-ear tip pushed onto the body" loading="lazy">
+          <svg viewBox="0 0 1460 882" aria-hidden="true" class="arw" data-a="516,456 629,412 745,371"></svg>
+          <figcaption>1 Aufsatz aufstecken</figcaption>
+        </figure>
+        <figure class="arrowed">
+          <img src="img/b/lock_closed_c.jpg" alt="In-ear tip turned and locked" loading="lazy">
+          <svg viewBox="0 0 1460 882" aria-hidden="true" class="arw" data-a="657,420 808,250 889,514"></svg>
+          <figcaption>2 Zum Verriegeln drehen</figcaption>
+        </figure>
+      </div>
+      <p class="narrow" style="margin-top:24px">Ein präziser Bajonettverschluss tauscht den In-Ear-Aufsatz ohne Werkzeug. So können die Aufsätze bei Verschleiß einfach getauscht werden. Der Hauptkörper mit der Elektronik und dem Mechanismus bleibt derselbe.</p>
+    </section>
+
+    <!-- 02 FINAL -->
+    <div class="marker" id="bruxy-final">
+      <span class="no">02</span><h2>Finales Design</h2>
+      <a href="#bruxy" data-jump="bruxy-process">Zurück zum Prozess ↑</a>
+    </div>
+
+    <section class="block">
+      <div class="cols2">
+        <div>
+          <h4>Bruxy</h4>
+          <p>Leichte, weiche Pods, die nachts im Ohr getragen werden. Der Drucksensor erkennt das Pressen in Echtzeit, der Vibrationsmotor antwortet mit sanften Impulsen, und der Kiefer entspannt sich, ohne dass man aufwacht. Die flache, weiche Außenschale erlaubt Seitenschläfer:innen, bequem auf dem Kissen zu liegen.</p>
+        </div>
+      </div>
+      <div class="cols3" style="margin-top:20px">
+        <figure><div class="tall"><img src="img/b/person.jpg" alt="Person wearing Bruxy in the ear" loading="lazy"></div><figcaption>Person mit Gemini generiert, Gerät in Photoshop eingefügt.</figcaption></figure>
+        <figure><div class="tall"><img src="img/b/tpu_model.jpg" alt="Printed TPU outer shell worn in an ear" loading="lazy"></div><figcaption>TPU-Druck.</figcaption></figure>
+        <figure><div class="tall"><img src="img/b/prints_3d.jpg" alt="3D printed Bruxy models: an enlarged model and several pods in different sizes, one in a silicone ear" loading="lazy"></div><figcaption>3D-Drucke: vergrößertes Modell und Pods in verschiedenen Größen.</figcaption></figure>
+      </div>
+      <div class="block">
+        <div class="spin" data-dir="img/b/rot3/" data-name="Bruxy" tabindex="0" aria-label="Bruxy from all sides, use the arrows to turn it">
+          <img class="spin-img" src="img/b/rot3/000.jpg" alt="Bruxy render, 0 degrees">
+          <button class="spin-btn prev" type="button" aria-label="Turn left">←</button>
+          <button class="spin-btn next" type="button" aria-label="Turn right">→</button>
+          <span class="spin-deg">0°</span>
+        </div>
+        <div class="spin-dots"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h4>Begleit-App</h4>
+      <p class="narrow">Die App begleitet die Abendroutine, zeigt jede Nacht als Score mit Knirschphasen und Biofeedback-Impulsen und macht Kieferübungen am Tag zu kleinen Spielen.</p>
+      <div class="phones scr">
+        <figure><img src="img/b/app/s1.jpg" alt="Bruxy app: Start screen" loading="lazy"><figcaption>Startbildschirm</figcaption></figure>
+        <figure><img src="img/b/app/s2.jpg" alt="Bruxy app: Applying the pods" loading="lazy"><figcaption>Pods einsetzen</figcaption></figure>
+        <figure><img src="img/b/app/s3.jpg" alt="Bruxy app: Pain check: location" loading="lazy"><figcaption>Schmerz-Check: Ort</figcaption></figure>
+        <figure><img src="img/b/app/s4.jpg" alt="Bruxy app: Jaw-stretch exercise" loading="lazy"><figcaption>Kieferdehn-Übung</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block cols4">
+      <div class="card"><h5>Abend</h5><p>Pods einsetzen, Druck mit dem Rad einstellen, mit einem Testpressen in der App bestätigen.</p></div>
+      <div class="card"><h5>Nacht</h5><p>Handy weg. Bruxy läuft offline und vibriert sanft beim Pressen.</p></div>
+      <div class="card"><h5>Morgen</h5><p>Pods kommen ins Case, die Nacht wird synchronisiert, die App zeigt den Fortschritt.</p></div>
+      <div class="card"><h5>Tag</h5><p>Kurze spielerische Übungen gegen den Hauptauslöser: Stress.</p></div>
+    </section>
+
+    <section class="block">
+      <h4>Ladecase</h4>
+      <p class="narrow">Morgens kommen beide Pods ins Case. Es lädt sie über die Ladekontakte, und die Daten der Nacht werden mit der App synchronisiert.</p>
+      <figure style="margin-top:16px"><img src="img/b/case.jpg" alt="Blue charging case with both Bruxy pods inside, a green LED on the front and a cable at the back" loading="lazy"></figure>
+    </section>
+
+    <div class="others">
+      <h2>Weitere Projekte</h2>
+      <div class="grid">
+        <a class="tile" href="#sweeper"><div class="ph"><img src="img/k/rot3/045.jpg" alt="" loading="lazy"></div><h3>Kehrmaschine</h3><p>Staubabsaugende Kehrmaschine ohne Akku</p></a>
+        <a class="tile" href="#wheelchair"><div class="ph"><img src="img/r/tile_side2.jpg" alt="" loading="lazy"></div><h3>Elektrorollstuhl</h3><p>Elektrorollstuhl mit wechselbarem Akku</p></a>
+        <a class="tile" href="#handle"><div class="ph"><img src="img/w/final.jpg" alt="" loading="lazy"></div><h3>Holzgriff</h3><p>CNC-Frässtudie auf der Roland MDX-40</p></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ SWEEPER ============ -->
+<article class="view" id="v-sweeper">
+  <div class="wrap">
+    <header class="p-head">
+      <h1>Kehrmaschine</h1>
+      <p class="sub">Eine rein mechanische Kehrmaschine, die beim Schieben Feinstaub absaugt. Kein Akku, keine Steckdose, kein Kehrspan.</p>
+    </header>
+  </div>
+  <div class="full"><img src="img/k/rot3/045.jpg" alt="Sweeper, violet blue body with green handle and aluminium push bar"></div>
+
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p>Das Projekt begann mit einer Beobachtung in einer Lagerhalle: Beim Kehren mit klassischen Besen wirbelte Feinstaub auf. Um das zu verhindern, streuten die Mitarbeitenden Kehrspan, ein Einwegprodukt, das zusätzlichen Abfall verursacht. Die Akku-Kehrmaschine vor Ort war oft leer oder in der Wartung und stand deshalb nicht zur Verfügung, wenn sie gebraucht wurde.</p>
+      </div>
+      <dl class="meta">
+        <dt>Kontext</dt><dd>Hauptprojekt „Berliner Besen und Bürsten“, HTW Berlin, Sommersemester 2026</dd>
+        <dt>Dauer</dt><dd>6 Wochen</dd>
+        <dt>Betreuung</dt><dd>Prof. Sebastian Fucht</dd>
+        <dt>Team</dt><dd>Einzelprojekt</dd>
+        <dt>Ergebnisse</dt><dd>SolidWorks-Modell, Renderings, Modell im Maßstab 1:5, Plakat</dd>
+        <dt>Tools</dt><dd>SolidWorks, Rhino, KeyShot, Photoshop, InDesign, 3D-Druck</dd>
+      </dl>
+    </div>
+
+    <div class="marker" id="sweeper-process">
+      <span class="no">01</span><h2>Prozess</h2>
+      <a href="#sweeper" data-jump="sweeper-final">Zum Ergebnis ↓</a>
+    </div>
+    <nav class="steps" aria-label="Process steps">
+      <a href="#sweeper" data-jump="sw-s1">1 Recherche</a>
+      <a href="#sweeper" data-jump="sw-s2">2 Vier Konzepte</a>
+      <a href="#sweeper" data-jump="sw-s3">3 Form &amp; Funktion</a>
+    </nav>
+
+    <section class="step" id="sw-s1">
+      <div class="kicker">Schritt 1 von 3</div>
+      <h3>Recherche</h3>
+      <div class="cols3">
+        <figure><div class="crop"><img src="img/k/halle.jpg" alt="Warehouse aisle" loading="lazy"></div><figcaption>Der Ausgangspunkt: In einer Lagerhalle lag beim Kehren mit Besen Feinstaub in der Luft.</figcaption></figure>
+        <figure><div class="crop"><img src="img/k/spaene.jpg" alt="Sweeping compound in a hand" loading="lazy"></div><figcaption>Kehrspan bindet den Staub, wird aber nach jedem Kehren weggeworfen.</figcaption></figure>
+        <figure><div class="crop" style="background:#fff"><img src="img/k/sweeper_black.jpg" alt="Manual push sweeper" loading="lazy" style="object-fit:contain"></div><figcaption>Manuelle Kehrmaschinen saugen nicht und wirbeln den Staub zurück in die Luft.</figcaption></figure>
+      </div>
+      <div class="block">
+        <h4>Was es gibt</h4>
+        <div class="cols5" style="margin-top:12px">
+          <div class="card"><h5>Besen</h5><p>Günstig und sofort einsatzbereit, aber am schlechtesten für die Lunge.</p></div>
+          <div class="card"><h5>Kehrspan</h5><p>Bindet den Staub, ist aber ein Einwegprodukt, das nach jedem Kehren zusätzlichen Abfall erzeugt.</p></div>
+          <div class="card"><h5>Manuelle Kehrmaschinen</h5><p>Leicht und immer bereit, aber ohne Absaugung, deshalb wirbeln sie Staub auf.</p></div>
+          <div class="card"><h5>Teilelektrische Kehrmaschinen</h5><p>Akkubürsten bringen Wartung, Verschleiß und Elektroschrott mit sich.</p></div>
+          <div class="card"><h5>Industrie-Kehrmaschinen</h5><p>Saugmotoren und Wasser, aber bis zu 128&nbsp;kg und Stunden an der Steckdose.</p></div>
+        </div>
+      </div>
+      <div class="block">
+      <div class="mkt"><h4>Produkte auf dem Markt</h4><div class="mkt-icons"><figure><img src="img/k/icons/kb5.png" alt="Icon: Kärcher KB 5 battery broom" loading="lazy"></figure><figure><img src="img/k/icons/steinbock.png" alt="Icon: Steinbock battery sweeper" loading="lazy"></figure><figure><img src="img/k/icons/industrial.png" alt="Icon: Industrial sweeper" loading="lazy"></figure></div></div>
+      <p class="narrow" style="margin-top:14px">Für die Marktrecherche habe ich mir ein breites Spektrum an Kehrgeräten angesehen, von einfachen Akkubesen und Handkehrmaschinen mit akkubetriebenen Bürsten bis zu großen Industriemaschinen. Die meisten kompakten Geräte hängen an einem Akku, der regelmäßig geladen werden muss und irgendwann als Elektroschrott endet. Manuelle Kehrmaschinen kommen ohne Strom aus, haben aber keine Absaugung und wirbeln feinen Staub wieder auf. Industriemaschinen lösen das Staubproblem, sind aber groß, schwer und teuer und kaum für das schnelle Kehren zwischendurch geeignet. Diese Lücke zwischen einfach, aber staubig und sauber, aber aufwendig wurde zum Ausgangspunkt für eine kompakte, rein mechanische Kehrmaschine, die den Staub trotzdem absaugt.</p>
+      </div>
+      <div class="block">
+        <h4>Drei Kernprobleme</h4>
+        <div class="cols3" style="margin-top:12px">
+          <div class="card"><h5>Akkus &amp; Einwegprodukte</h5><p>Dauerhafter Abfall oder Elektroschrott und Geräte, die genau dann leer sind, wenn man sie braucht.</p></div>
+          <div class="card"><h5>Feinstaub</h5><p>Partikel gelangen tief in Lunge und Blutkreislauf und werden mit COPD, Herzinfarkten und Schlaganfällen in Verbindung gebracht.</p></div>
+          <div class="card"><h5>Gewicht &amp; Größe</h5><p>Motoren und Akkupacks machen Maschinen sperrig und ungeeignet für schnelles Kehren zwischendurch.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="sw-s2">
+      <div class="kicker">Schritt 2 von 3</div>
+      <h3>Vier Konzepte, eine Richtung</h3>
+      <div class="cols2 concepts">
+        <div class="card dropped" tabindex="0" style="border:0;padding:0">
+          <figure><img src="img/k/c1.jpg" alt="Broom with dust shield sketch" loading="lazy"></figure>
+          <h5 style="margin-top:14px">I Besen mit Staubfänger</h5>
+          <p>Ein Schild über den Borsten fängt den Staub passiv auf.</p>
+          <span class="verdict">Verworfen: nicht effizient</span>
+        </div>
+        <div class="card" style="border:0;padding:0">
+          <figure><img src="img/k/c2.jpg" alt="Sweeper with suction fan sketch" loading="lazy"></figure>
+          <h5 style="margin-top:14px">II Kehrmaschine mit Sauggebläse</h5>
+          <p>Die Räder treiben über ein Getriebe ein Laufrad an, wie ein Staubsauger ohne Strom.</p>
+          <span class="verdict go">Gewählt: machbar, wirksam, wartungsarm</span>
+        </div>
+        <div class="card dropped" tabindex="0" style="border:0;padding:0">
+          <figure><img src="img/k/c3.jpg" alt="Electrostatic roller sketch" loading="lazy"></figure>
+          <h5 style="margin-top:14px">III Elektrostatische Walze</h5>
+          <p>Walzen aus Nylon und PTFE laden die Borsten auf, die den Staub wie ein Magnet festhalten.</p>
+          <span class="verdict">Verworfen: zu aufwendig</span>
+        </div>
+        <div class="card dropped" tabindex="0" style="border:0;padding:0">
+          <figure><img src="img/k/c4.jpg" alt="Water spray sweeper sketch" loading="lazy"></figure>
+          <h5 style="margin-top:14px">IV Wassernebel</h5>
+          <p>Ein per Hand gepumpter Drucktank sprüht Nebel, der den Staub am Boden bindet.</p>
+          <span class="verdict">Verworfen: Undichtigkeiten und Keime in stehendem Wasser</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="sw-s3">
+      <div class="kicker">Schritt 3 von 3</div>
+      <h3>Form &amp; Funktion</h3>
+      <div class="cols2">
+        <figure><img src="img/k/formstudy.jpg" alt="Side view form studies" loading="lazy"></figure>
+        <figure><img src="img/k/front_drawing.jpg" alt="Front view drawings of nine form variants" loading="lazy"></figure>
+      </div>
+      <div class="block cols2">
+        <div>
+          <h4>Das Funktionsprinzip</h4>
+          <p>Die Haupträder treiben über ein hoch übersetztes Getriebe ein Laufrad an. Staub, den die rotierenden Seitenbürsten aufwirbeln, wird genau dort angesaugt, wo er entsteht, passiert einen wiederverwendbaren Filter, und saubere Luft verlässt das Gehäuse. Die Walze darunter nimmt groben Schmutz auf und wirft ihn in den herausnehmbaren Behälter.</p>
+        </div>
+        <figure><img src="img/k/sys1.jpg" alt="Function sketch with airflow" loading="lazy"><figcaption>Funktionsskizze: Laufrad, Filter, Behälter, Seitenbürsten.</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="marker" id="sweeper-final">
+      <span class="no">02</span><h2>Finales Design</h2>
+      <a href="#sweeper" data-jump="sweeper-process">Zurück zum Prozess ↑</a>
+    </div>
+
+
+    <div class="block">
+      <div class="spin" data-dir="img/k/rot3/" data-name="Sweeper" tabindex="0" aria-label="Sweeper from all sides, use the arrows to turn it">
+        <img class="spin-img" src="img/k/rot3/000.jpg" alt="Sweeper render, 0 degrees">
+        <button class="spin-btn prev" type="button" aria-label="Turn left">←</button>
+        <button class="spin-btn next" type="button" aria-label="Turn right">→</button>
+        <span class="spin-deg">0°</span>
+      </div>
+      <div class="spin-dots"></div>
+    </div>
+
+    <div class="block">
+      <h4>Explosionsansicht</h4>
+      <p class="narrow">Diese Ansicht zeigt nur die wichtigsten Teile. Sie erklärt das Konzept und den grundlegenden Aufbau und ist keine vollständige, serienreife Baugruppe.</p>
+    </div>
+  </div>
+  <div class="scrub kscrub" id="kscrub" aria-label="Exploded view of the sweeper, scroll to take it apart">
+    <div class="stick" style="background:#fff">
+      <canvas id="kCanvas" width="1600" height="900"></canvas>
+      <div class="kmarks" id="kMarks"></div>
+      <div class="kpop" id="kPop" role="dialog" aria-live="polite"><button type="button" aria-label="Close">×</button><h5></h5><p></p><p class="mat"></p></div>
+      <ol class="klegend" id="kLegend"></ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="clean klegend-m" id="kLegendM"></ol>
+
+    <section class="block">
+      <h4>Seitenbürsten</h4>
+      <p class="narrow">Die Bürstenhöhe lässt sich an den Bodenbelag anpassen und damit auch der Anpressdruck. Ein Rastsystem hält jede Einstellung.</p>
+      <div class="lever-demo" id="leverDemo" style="margin-top:16px">
+        <img src="img/k/brushes_down2.jpg" alt="Side brushes lowered, green lever on the left" class="ld-down">
+        <img src="img/k/brushes_up2.jpg" alt="Side brushes raised, green lever on the right" class="ld-up" aria-hidden="true">
+        <button type="button" class="ld-knob" role="switch" aria-checked="false" aria-label="Green lever: brushes down. Slide or press to raise the brushes"></button>
+        <span class="ld-state">Bürsten unten</span>
+      </div>
+    </section>
+
+    <section class="block" style="display:none" aria-hidden="true">
+      <div class="narrow">
+        <h4>Staubabsaugung</h4>
+        <p>Der Staub entsteht an den Seitenbürsten, deshalb saugt das System genau dort. Das Schieben dreht das Laufrad mit maximaler Geschwindigkeit und erzeugt den Luftstrom rein mechanisch.</p>
+      </div>
+    </section>
+
+    <section class="block" style="margin-top:clamp(56px,7vw,110px)">
+      <h4>Schiebebügel</h4>
+      <p class="narrow">Höhe und Winkel lassen sich über Klemmknäufe auf beiden Seiten werkzeuglos verstellen, für jede Körpergröße.</p>
+      <div class="pb-demo" id="pbDemo" style="margin-top:16px">
+        <img src="img/k/pb/knob_closed.jpg" alt="Close-up: green locking knob tightened on the push bar mount" data-s="closed" class="on">
+        <img src="img/k/pb/knob_open.jpg" alt="Close-up: green locking knob loosened" data-s="open" aria-hidden="true">
+        <img src="img/k/pb/pos_low.jpg" alt="Sweeper with the push bar in the low position" data-s="low" aria-hidden="true">
+        <img src="img/k/pb/pos_mid.jpg" alt="Sweeper with the push bar in the middle position" data-s="mid" aria-hidden="true">
+        <img src="img/k/pb/pos_high.jpg" alt="Sweeper with the push bar in the high position" data-s="high" aria-hidden="true">
+        <button type="button" class="pb-knob" aria-label="Green locking knob, tightened. Turn it counter-clockwise, or press, to loosen it"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26.25,30.83 A12.5 12.5 0 1 0 9.17,26.25" fill="none" stroke="#1b1d22" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><polygon points="12.67,32.31 3.98,29.25 14.37,23.25" fill="#1b1d22" fill-opacity=".55" stroke="#1b1d22" stroke-opacity=".55" stroke-width="2.4" stroke-linejoin="round"/><path d="M26.25,30.83 A12.5 12.5 0 1 0 9.17,26.25" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><polygon points="12.67,32.31 3.98,29.25 14.37,23.25" fill="#fff"/></svg></button>
+        <button type="button" class="pb-grip" aria-label="Push bar handle, low position. Drag up or down, or use the arrow keys"></button>
+        <span class="ld-state pb-state">Knauf gegen den Uhrzeigersinn drehen, um ihn zu lösen</span>
+        <button type="button" class="pb-reset">Von vorne</button>
+      </div>
+    </section>
+
+    <section class="block" style="margin-top:clamp(56px,7vw,110px)">
+      <h4>Schmutzbehälter</h4>
+      <p class="narrow">Mit einer Hand entriegeln, herausziehen und leeren.</p>
+      <div class="pb-demo bin-demo" id="binDemo" style="margin-top:16px">
+        <img src="img/k/bin/locked.jpg" alt="Sweeper from behind, dirt bin locked, green latch down" data-s="locked" class="on">
+        <img src="img/k/bin/unlocked.jpg" alt="Dirt bin unlocked, green latch flipped up" data-s="unlocked" aria-hidden="true">
+        <img src="img/k/bin/out.jpg" alt="Dirt bin pulled out of the sweeper" data-s="out" aria-hidden="true">
+        <button type="button" class="pb-grip bin-grip" aria-label="Green latch on top of the dirt bin. Press to unlock and pull out the bin"></button>
+        <span class="ld-state pb-state">Grünen Hebel drücken, um den Behälter zu entriegeln</span>
+        <button type="button" class="pb-reset">Von vorne</button>
+      </div>
+    </section>
+
+    <div class="block tray" style="margin-top:clamp(56px,7vw,110px)">
+      <div class="tray-grid">
+        <div><h4>Ablagefläche</h4><p style="margin-top:12px;max-width:46ch">Eine Fläche oben auf dem Gehäuse bietet Platz zum Ablegen von Gegenständen, zum Beispiel einem Schaber.</p></div>
+        <figure><img src="img/k/top_tray.jpg" alt="Sweeper from above: storage surface on the housing with a scraper on it" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>Farbvarianten</h4>
+      <div class="heroes" style="margin-top:48px;margin-bottom:40px">
+        <button type="button" aria-pressed="false" aria-label="Show black version larger"><img src="img/k/hero_black.jpg" alt="Sweeper front view in black" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Show green version larger"><img src="img/k/hero_green.jpg" alt="Sweeper front view in green" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Show orange version larger"><img src="img/k/hero_orange.jpg" alt="Sweeper front view in orange" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="block cols2" style="align-items:center">
+      <figure style="text-align:center"><img src="img/k/model_grey3.jpg" alt="1:5 scale model of the sweeper with a cardboard figure" loading="lazy" style="max-height:380px;width:auto;max-width:100%;margin:0 auto"></figure>
+      <div>
+        <h4>Modell im Maßstab 1:5</h4>
+        <ul class="clean" style="margin-top:12px">
+          <li><b>Gehäuse:</b> 3D-Druck</li>
+          <li><b>Räder:</b> 3D-Druck</li>
+          <li><b>Schiebebügel:</b> Aluminium</li>
+          <li><b>Bürsten:</b> Rosshaar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="others">
+      <h2>Weitere Projekte</h2>
+      <div class="grid">
+        <a class="tile" href="#bruxy"><div class="ph"><img src="img/b/cover.jpg" alt="" loading="lazy"></div><h3>Bruxy</h3><p>In-Ear-Biofeedback gegen nächtliches Zähneknirschen, in Kooperation mit der Charité Berlin</p></a>
+        <a class="tile" href="#wheelchair"><div class="ph"><img src="img/r/tile_side2.jpg" alt="" loading="lazy"></div><h3>Elektrorollstuhl</h3><p>Elektrorollstuhl mit wechselbarem Akku</p></a>
+        <a class="tile" href="#handle"><div class="ph"><img src="img/w/final.jpg" alt="" loading="lazy"></div><h3>Holzgriff</h3><p>CNC-Frässtudie auf der Roland MDX-40</p></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ WOOD HANDLE ============ -->
+<article class="view" id="v-handle">
+  <div class="wrap">
+    <header class="p-head">
+      <h1>Holzgriff</h1>
+      <p class="kicker" style="margin-top:10px;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600">Probestück mit 4. Drehachse</p>
+      <p class="sub">Ein Griff, auf einer Desktop-CNC-Maschine aus Massivholz gefräst, um zu lernen, wie Fräsprozesse und Maschineneinstellungen wirklich funktionieren.</p>
+    </header>
+  </div>
+  <div class="full"><img src="img/w/detail_wood.jpg" alt="The wooden handle being milled on the 4th axis" style="height:70vh;object-fit:cover;object-position:50% 40%"></div>
+
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p>Fertigungsgerecht gestalten heißt, die Maschine zu kennen. Ziel des Projekts war es, auf der Roland MDX-40 einen Griff aus Holz zu fräsen und dabei die ganze Kette zu verstehen: vom CAD-Modell über die Werkzeugbahnen, die Aufspannung und die Schnittparameter bis zur Oberfläche.</p>
+      </div>
+      <dl class="meta">
+        <dt>Maschine</dt><dd>Roland MDX-40 Desktop-Fräse mit 4. Drehachse</dd>
+        <dt>Material</dt><dd>Modellbauschaum für den ersten Test, dann Massivholz</dd>
+        <dt>Team</dt><dd>Kilian Köppl &amp; Konstantin Weilinger</dd>
+      </dl>
+    </div>
+
+    <div class="marker" id="handle-process">
+      <span class="no">01</span><h2>Prozess</h2>
+      <a href="#handle" data-jump="handle-final">Zum Ergebnis ↓</a>
+    </div>
+    <nav class="steps" aria-label="Process steps">
+      <a href="#handle" data-jump="wh-s1">1 Varianten</a>
+      <a href="#handle" data-jump="wh-s2">2 Schaummodell</a>
+    </nav>
+
+    <section class="step" id="wh-s1">
+      <div class="kicker">Schritt 1 von 2</div>
+      <h3>Varianten</h3>
+      <p class="narrow">Wir haben mehrere Varianten des Griffs im CAD modelliert und Proportionen, Öffnungsgröße und den Sitz in der Hand verglichen.</p>
+      <figure style="margin-top:16px"><img src="img/w/variants.jpg" alt="Three CAD variants of an oval handle" loading="lazy" style="width:100%"></figure>
+      <div class="cols3" style="margin-top:24px;align-items:end">
+        <figure><img src="img/w/cad_front.jpg" alt="Front views of the three handle variants" loading="lazy"><figcaption>Vorderansicht</figcaption></figure>
+        <figure><img src="img/w/cad_side.jpg" alt="Side views of the three handle variants" loading="lazy"><figcaption>Seitenansicht</figcaption></figure>
+        <figure><img src="img/w/cad_top.jpg" alt="Top views of the three handle variants" loading="lazy"><figcaption>Draufsicht</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="wh-s2">
+      <div class="kicker">Schritt 2 von 2</div>
+      <h3>Erstes Modell aus Schaum</h3>
+      <div class="narrow"><p>Das erste Modell wurde aus Modellbauschaum gefräst. Schaum verzeiht Fehler und ist schnell bearbeitet, deshalb war er das richtige Material, um Werkzeugbahnen, Aufspannung und Form in der Hand zu testen, bevor Holz zum Einsatz kam.</p><p>Dabei habe ich mich in Roland SRP Player eingearbeitet, die Software, die die Werkzeugbahnen erzeugt und den Auftrag an die MDX-40 schickt.</p></div>
+      <div class="mill-row">
+        <figure><img src="img/w/mill_prep.jpg" alt="SRP Player: the handle placed in the stock block" loading="lazy"><figcaption>Platzieren des Griffs im Rohteil in SRP Player.</figcaption></figure>
+        <figure><img src="img/w/mill_menu.jpg" alt="SRP Player: toolpath settings for roughing and finishing" loading="lazy"><figcaption>Werkzeugbahn-Einstellungen in SRP Player.</figcaption></figure>
+        <figure><img src="img/w/milling.jpg" alt="Roland MDX-40 milling the handle from model foam" loading="lazy"><figcaption>Fräsen des Schaummodells auf der Roland MDX-40.</figcaption></figure>
+        <figure><img src="img/w/whole_wood.jpg" alt="The wooden handle in the 4th-axis clamp after milling" loading="lazy"><figcaption>Der Griff nach dem Fräsen in der Aufspannung der 4. Achse.</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="marker" id="handle-final">
+      <span class="no">02</span><h2>Ergebnis</h2>
+      <a href="#handle" data-jump="handle-process">Zurück zum Prozess ↑</a>
+    </div>
+    <p class="narrow block">Mit den Erkenntnissen aus dem Schaummodell haben wir die Maschineneinstellungen angepasst und den finalen Griff aus Massivholz gefräst.</p>
+    <figure class="block"><img src="img/w/final.jpg" alt="Finished wooden handle" loading="lazy"><figcaption>Foto in Photoshop bearbeitet.</figcaption></figure>
+
+    <div class="others">
+      <h2>Weitere Projekte</h2>
+      <div class="grid">
+        <a class="tile" href="#bruxy"><div class="ph"><img src="img/b/cover.jpg" alt="" loading="lazy"></div><h3>Bruxy</h3><p>In-Ear-Biofeedback gegen nächtliches Zähneknirschen, in Kooperation mit der Charité Berlin</p></a>
+        <a class="tile" href="#sweeper"><div class="ph"><img src="img/k/rot3/045.jpg" alt="" loading="lazy"></div><h3>Kehrmaschine</h3><p>Staubabsaugende Kehrmaschine ohne Akku</p></a>
+        <a class="tile" href="#wheelchair"><div class="ph"><img src="img/r/tile_side2.jpg" alt="" loading="lazy"></div><h3>Elektrorollstuhl</h3><p>Elektrorollstuhl mit wechselbarem Akku</p></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ WHEELCHAIR ============ -->
+<article class="view" id="v-wheelchair">
+  <div class="wrap">
+    <header class="p-head">
+      <h1>Battery not included</h1>
+      <p class="kicker" style="margin-top:10px;font-family:var(--display);font-size:26px;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600">Elektrorollstuhl mit wechselbarem Akku</p>
+      <p class="sub">Ein Elektrorollstuhl mit Wechselakku: Der Akku lässt sich hinten herausziehen und tauschen. Der Monitor zeigt Reichweite und Akkuzustand und erinnert an die nächste Wartung der Batterie.</p>
+    </header>
+  </div>
+  <div class="full"><img src="img/r/rot/045.jpg" alt="Fully electric wheelchair with a yellow seat and a dark grey base"></div>
+
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p>Im Briefing ging es um die nachhaltige Nutzung und Gestaltung von Akkus in der E-Mobilität. Ich habe untersucht, wie Menschen jeden Tag mit Elektrorollstühlen leben: Laden, Reichweite, Wartung und Zuverlässigkeit. Ziel war ein physisches Produkt mit einem effizienteren Akkusystem plus ein Service-Element, das Nutzer:innen ein besseres Bewusstsein für ihren Akku gibt.</p>
+        <p class="q">Wie können Nutzer:innen ihre echte Reichweite und den Zustand ihres Akkus kennen, und wie wird ein Akkuwechsel schnell und einfach?</p>
+      </div>
+      <dl class="meta">
+        <dt>Kontext</dt><dd>Hauptprojekt „Battery not included“, HTW Berlin, Wintersemester 2025/26</dd>
+        <dt>Dauer</dt><dd>3 Monate</dd>
+        <dt>Betreuung</dt><dd>Dipl.-Ing. Lieke Ypma</dd>
+        <dt>Team</dt><dd>Einzelprojekt</dd>
+        <dt>Ergebnisse</dt><dd>SolidWorks-Modell, Renderings, Interface, Plakat, Präsentation</dd>
+        <dt>Tools</dt><dd>SolidWorks, Rhino, KeyShot, Vizcom, Photoshop, InDesign</dd>
+      </dl>
+    </div>
+
+    <div class="marker" id="wheelchair-process">
+      <span class="no">01</span><h2>Prozess</h2>
+      <a href="#wheelchair" data-jump="wheelchair-final">Zum Ergebnis ↓</a>
+    </div>
+    <nav class="steps" aria-label="Process steps">
+      <a href="#wheelchair" data-jump="wc-s1">1 Nutzerinterview</a>
+      <a href="#wheelchair" data-jump="wc-s2">2 Zwei Konzepte</a>
+      <a href="#wheelchair" data-jump="wc-s3">3 Akku &amp; Form</a>
+      <a href="#wheelchair" data-jump="wc-s4">4 Interface</a>
+    </nav>
+
+    <section class="step" id="wc-s1">
+      <div class="kicker">Schritt 1 von 4</div>
+      <h3>Nutzerinterview mit Mobility Berlin</h3>
+      <div class="cols2" style="align-items:center">
+        <figure><img src="img/r/mobility.jpg" alt="Two people in fully electric wheelchairs in front of the Brandenburg Gate" loading="lazy" style="max-width:420px;margin:0 auto;display:block"><figcaption>Mobility Berlin vermietet Elektrorollstühle.</figcaption></figure>
+        <div>
+          <p>Ich habe mit Marco gesprochen, Mitgründer von Mobility Berlin. Er ist den ganzen Tag auf seinen Elektrorollstuhl angewiesen und kennt durch den Verleih auch die Erfahrungen vieler anderer Nutzer:innen. Seine Pflegekraft war beim Gespräch dabei und hat ihre Sicht ebenfalls geteilt.</p>
+          <p>Für das Interview habe ich einen Leitfaden vorbereitet: kritische Momente, Defekte, Überwachung, Kauf, Entsorgung, Informationsbedarf und Wünsche.</p>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Was wir gelernt haben</h4>
+        <div class="cols3" style="margin-top:12px">
+          <div class="card"><h5>Die Reichweite ist das größte Problem</h5><p>Er plant jede Fahrt nach Entfernung mit Google Maps und muss oft mit den Öffentlichen nach Hause fahren, weil der Akku es nicht schafft. Im Winter sinkt die Reichweite noch weiter. Dasselbe hört er von vielen anderen Nutzer:innen.</p></div>
+          <div class="card"><h5>Akku-Service dauert lange</h5><p>Sein schwerer Gel-Akku ist tief verbaut und muss alle ein bis zwei Jahre getauscht werden, meist in einer Fachwerkstatt.</p></div>
+          <div class="card"><h5>Der Akkuzustand ist geschätzt</h5><p>Eine App schätzt den Zustand des Akkus danach, wie oft und wie lange er geladen wurde.</p></div>
+          <div class="card"><h5>Die Technik hinkt hinterher</h5><p>Er sieht, wie sehr sich Autoakkus bei Reichweite und Zuverlässigkeit verbessert haben, während Rollstühle nur langsam vorankommen. Herstellerfirmen halten sich bei Lithium-Ionen-Akkus wegen des Brandschutzes noch zurück.</p></div>
+          <div class="card"><h5>Fliegen ist schwierig</h5><p>Viele Akkus dürfen nicht ins Flugzeug oder müssen vor dem Flug von Fachleuten ausgebaut werden. Der Rollstuhl reist dann im Frachtraum und wird oft beschädigt.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Drei zentrale Erkenntnisse</h4>
+        <div class="cols3" style="margin-top:12px">
+          <div class="card"><p class="q" style="margin:0;font-size:19px">„Die Reichweite wird angezeigt, ist aber nur geschätzt.“</p></div>
+          <div class="card"><p class="q" style="margin:0;font-size:19px">„Der Akku-Service ist kompliziert und dauert lange.“</p></div>
+          <div class="card"><p class="q" style="margin:0;font-size:19px">„Ich kenne den Zustand meines Akkus nicht.“</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <div class="mkt" style="margin-top:72px;align-items:flex-start"><h4>Produkte auf dem Markt</h4><div class="mkt-icons"><figure><img src="img/r/icons/optimus.png" alt="Icon: Meyra Optimus II" loading="lazy"></figure><figure><img src="img/r/icons/mobilis.png" alt="Icon: Mobilis M45 Air" loading="lazy"></figure><figure><img src="img/r/icons/hawkie.png" alt="Icon: inSPORTline Hawkie" loading="lazy"></figure><figure><img src="img/r/icons/liberty.png" alt="Icon: Liberty" loading="lazy"></figure></div></div>
+      <p class="narrow" style="margin-top:40px;margin-bottom:40px">Ich habe Elektrorollstühle und Mobilitätshilfen aus verschiedenen Kategorien verglichen: robuste Outdoor-Rollstühle für unebenes Gelände, kompakte Indoor-Modelle mit Mittelantrieb, leichte Faltrollstühle für unterwegs und Geräte, mit denen man sowohl sitzen als auch stehen kann. Jede Kategorie hat ihre Stärken, von großer Reichweite und Geländetauglichkeit bis zu engem Wenderadius und einfachem Transport. Über alle hinweg bleibt der Akku jedoch eine Schwachstelle: Wie das Interview gezeigt hat, ist der Akku-Service kompliziert und dauert lange, und Nutzer:innen kennen selten die echte Reichweite oder den Zustand ihres Akkus.</p>
+      </div>
+    </section>
+
+    <section class="step" id="wc-s2">
+      <div class="kicker">Schritt 2 von 4</div>
+      <h3>Zwei Konzepte, eine Richtung</h3>
+      <div class="cols2 concepts">
+        <div class="card dropped" tabindex="0" style="border:0;padding:0">
+          <figure><img src="img/r/c_top.jpg" alt="Sketch: battery slides in from the top, next to the seat" loading="lazy"></figure>
+          <h5 style="margin-top:14px">I Einschub von oben</h5>
+          <p>Der Akku wird von oben neben dem Sitz eingesetzt.</p>
+          <span class="verdict">Verworfen</span>
+        </div>
+        <div class="card" style="border:0;padding:0">
+          <figure><img src="img/r/c_back.jpg" alt="Sketch: battery slides in at the back, under the seat" loading="lazy"></figure>
+          <h5 style="margin-top:14px">II Einschub hinten</h5>
+          <p>Der Akku wird von hinten in das Fahrgestell geschoben.</p>
+          <p>Im Interview habe ich erfahren, dass man mit dem Rollstuhl zwar mobil ist, aber trotzdem stark auf die Hilfe anderer Menschen angewiesen ist. Viele Nutzer:innen wären nicht in der Lage, einen Akku an der Seite selbst zu wechseln. Hinten kann ihn jemand anderes tauschen, während die nutzende Person sitzen bleibt.</p>
+          <span class="verdict go">Gewählt: Der Akku kann getauscht werden, während die nutzende Person sitzen bleibt</span>
+        </div>
+      </div>
+      <div class="block cols2" style="align-items:end">
+        <figure><img src="img/r/sketch_side.jpg" alt="First side sketch of the wheelchair with the slide-in battery" loading="lazy"></figure>
+        <figure><img src="img/r/sketch_back.jpg" alt="Rear view sketch with overall dimensions" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="step" id="wc-s3">
+      <div class="kicker">Schritt 3 von 4</div>
+      <h3>Akku &amp; Form</h3>
+      <div class="cols2">
+        <figure><img src="img/r/bsk1c.jpg" alt="Hand sketches of battery shapes, perspective views and cross-sections with guide slots" loading="lazy"></figure>
+        <figure><img src="img/r/bsk2c.jpg" alt="Hand sketches of battery side profiles" loading="lazy"></figure>
+      </div>
+      <p class="narrow" style="margin-top:16px">Formstudien für den Akku auf Papier.</p>
+      <div class="block ergo">
+        <figure><img src="img/r/measure3.jpg" alt="Seated human model with measurements" loading="lazy" style="width:100%;display:block"></figure>
+        <div>
+          <h4>Ergonomie</h4>
+          <p>Sitzhöhe, Rückenlehne, Armlehnen und Fußstütze wurden an einem sitzenden Menschmodell ausgerichtet. Die Maße dienen nur als grobe Übersicht, um ein Gefühl für die Dimensionen zu bekommen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="wc-s4">
+      <div class="kicker">Schritt 4 von 4</div>
+      <h3>Interface</h3>
+      <p class="narrow">Das Display sitzt an der Joystick-Steuerung neben dem Joystick. Es hat drei Seiten. <b>Range</b> zeigt den Ladestand und die Restreichweite. <b>Battery</b> zeigt den Zustand des Akkus und wann der nächste Service fällig ist. <b>Drive</b> zeigt die Geschwindigkeit, die gefahrene Strecke und das Fahrprofil.</p>
+      <div class="ui-row">
+        <figure class="ui-render"><img src="img/r/monitor_hand.jpg" alt="Hand on the joystick of the hand controller, the display shows the Range page" loading="lazy"></figure>
+        <figure><img src="img/r/ui_range.png" alt="Range page: 47 percent battery, 17 km remaining" loading="lazy"><figcaption>Range</figcaption></figure>
+        <figure><img src="img/r/ui_battery.png" alt="Battery page: health 94 percent, next service" loading="lazy"><figcaption>Battery</figcaption></figure>
+        <figure><img src="img/r/ui_drive.png" alt="Drive page: 4.2 km/h, trip 3.2 km, profile outdoor" loading="lazy"><figcaption>Drive</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="marker" id="wheelchair-final">
+      <span class="no">02</span><h2>Finales Design</h2>
+      <a href="#wheelchair" data-jump="wheelchair-process">Zurück zum Prozess ↑</a>
+    </div>
+
+    <div class="block">
+      <div class="spin" data-dir="img/r/rot/" data-name="Wheelchair" tabindex="0" aria-label="Wheelchair from all sides, use the arrows to turn it">
+        <img class="spin-img" src="img/r/rot/000.jpg" alt="Wheelchair render, 0 degrees">
+        <button class="spin-btn prev" type="button" aria-label="Turn left">←</button>
+        <button class="spin-btn next" type="button" aria-label="Turn right">→</button>
+        <span class="spin-deg">0°</span>
+      </div>
+      <div class="spin-dots"></div>
+    </div>
+
+    <div class="block">
+      <h4>Akku-Einschub hinten</h4>
+      <p class="narrow">Der Akku gleitet hinten heraus. Führungsschienen leiten ihn hinein, ein Entriegelungsknopf löst ihn, und LEDs am Akku zeigen den Ladestand. Wenn der Akku zum Service muss, lässt er sich schnell tauschen. Die nutzende Person braucht in der Zwischenzeit keinen Leihrollstuhl vom Sanitätshaus und kann immer im eigenen, individuell eingestellten Rollstuhl bleiben.</p>
+      <div class="pb-demo bat-demo" id="batDemo" style="margin-top:16px" data-state="out">
+        <img src="img/r/bat_out2.jpg" alt="Rear of the wheelchair, battery pulled out" data-s="out" class="on">
+        <img src="img/r/bat_in2.jpg" alt="Rear of the wheelchair, battery inserted" data-s="in" aria-hidden="true">
+        <img src="img/r/bat_push2.jpg" alt="Release button pressed" data-s="push" aria-hidden="true">
+        <svg class="bat-callouts" viewBox="0 0 1600 900" aria-hidden="true"><g class="bco bco-out"></g><g class="bco bco-in"></g></svg>
+        <button type="button" class="pb-grip bat-grip" aria-label="Battery. Drag or press to push it in"></button>
+        <button type="button" class="pb-grip bat-release" aria-label="Release button. Press to unlock the battery"></button>
+        <span class="ld-state pb-state">Akku hineinschieben</span>
+      </div>
+      <div class="ia-row">
+        <figure><img style="aspect-ratio:2042/1643;width:100%;display:block" src="img/r/ia_persons2.jpg" alt="A man kneels behind the wheelchair and pulls out the battery while an elderly woman stays seated" loading="lazy"></figure>
+        <figure><img style="aspect-ratio:1.05;object-fit:cover;width:100%;display:block" src="img/r/ia_battery2.jpg" alt="View from above: two hands hold the battery at the back of the wheelchair" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="block cols2 adj" style="align-items:center">
+      <div class="adj-stage" id="adjDemo">
+        <img src="img/r/adj_feet_in.jpg" alt="Side view, backrest upright, footrest retracted" data-s="feet" class="on">
+        <img src="img/r/adj_straight.jpg" alt="Side view, backrest upright, footrest extended" data-s="straight" aria-hidden="true">
+        <img src="img/r/adj_back.jpg" alt="Side view, backrest reclined" data-s="back" aria-hidden="true">
+        <button type="button" class="adj-hot" data-h="feet" style="left:21%;top:84%" aria-label="Fußstütze: tippen zum Aus- oder Einfahren"></button>
+        <button type="button" class="adj-hot" data-h="back" style="left:56%;top:40%" aria-label="Rückenlehne: tippen zum Kippen"></button>
+      </div>
+      <div>
+        <h4>Verstellbarer Sitz</h4>
+        <ul class="clean" style="margin-top:12px">
+          <li><b>Fußstütze:</b> lässt sich zum Ein- und Aussteigen einfahren und ist höhenverstellbar</li>
+          <li><b>Rückenlehne:</b> lässt sich nach vorne und hinten neigen</li>
+          <li><b>Armlehnen:</b> lassen sich hoch- und herunterfahren</li>
+          <li><b>Kopfstütze:</b> lässt sich neigen und hoch- und herunterfahren</li>
+        </ul>
+        <div class="adj-btns" role="group" aria-label="Seating position">
+          <button type="button" data-s="feet" aria-pressed="true">Fußstütze eingefahren</button>
+          <button type="button" data-s="straight" aria-pressed="false">Aufrecht</button>
+          <button type="button" data-s="back" aria-pressed="false">Zurückgelehnt</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="others">
+      <h2>Weitere Projekte</h2>
+      <div class="grid">
+        <a class="tile" href="#bruxy"><div class="ph"><img src="img/b/cover.jpg" alt="" loading="lazy"></div><h3>Bruxy</h3><p>In-Ear-Biofeedback gegen nächtliches Zähneknirschen, in Kooperation mit der Charité Berlin</p></a>
+        <a class="tile" href="#sweeper"><div class="ph"><img src="img/k/rot3/045.jpg" alt="" loading="lazy"></div><h3>Kehrmaschine</h3><p>Staubabsaugende Kehrmaschine ohne Akku</p></a>
+        <a class="tile" href="#handle"><div class="ph"><img src="img/w/final.jpg" alt="" loading="lazy"></div><h3>Holzgriff</h3><p>CNC-Frässtudie auf der Roland MDX-40</p></a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about">
+  <div class="wrap">
+    <div class="about-top">
+      <div>
+        <p>Ich studiere Industrial Design an der HTW Berlin. Davor habe ich fast zehn Jahre als Kamera-Grip-Techniker gearbeitet, in Dubai, bei ARRI Rental in Berlin und freiberuflich bei internationalen Produktionen. Dort habe ich gelernt, mit komplexen technischen Systemen umzugehen, Abläufe unter Druck am Laufen zu halten und Probleme schnell zu lösen.</p>
+      </div>
+      <figure class="me"><img src="img/konstantin.jpg" alt="Konstantin Weilinger"></figure>
+    </div>
+
+    <div class="sec">
+      <h2>Fähigkeiten</h2>
+      <div class="skills">
+        <div><h3>Recherche &amp; Analyse</h3><p>Chancen analytisch erkennen (Interviews mit Nutzer:innen &amp; Expert:innen, Produkt- und Marktanalyse, Materialrecherche).</p></div>
+        <div><h3>Nutzerzentriertes Design</h3><p>Bedürfnisse in Entscheidungen übersetzen (Personas, How Might We, User Journeys, MoSCoW, Tests mit Nutzer:innen).</p></div>
+        <div><h3>Konzeption</h3><p>Breit skizzieren, ehrlich bewerten und sich für eine Richtung entscheiden (Skizzen, Funktionsmodelle, Bewertung).</p></div>
+        <div><h3>Entwicklung</h3><p>Detailliertes CAD mit Blick auf die Fertigung (SolidWorks-Baugruppen, Mechanismen, DFM, 3D-Druck, Modelle).</p></div>
+        <div><h3>KI &amp; Prozessoptimierung</h3><p>KI-Tools in Design-Workflows einsetzen (Formfindung mit Vizcom, KI-gestützte Recherche und Reviews, wiederkehrende CAD-Aufgaben automatisieren).</p></div>
+        <div><h3>Lernen</h3><p>Eine meiner Stärken ist es, mir schnell neue Fähigkeiten anzueignen und mich auf neue Herausforderungen einzustellen.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Software, die ich nutze</h2>
+      <p class="tools">SolidWorks (3DEXPERIENCE) · Rhino + Grasshopper · Blender · KeyShot · Photoshop · Illustrator · Vizcom · InDesign · Figma · Fusion 360 · Claude · Gemini · Google Flow · Word · PowerPoint</p>
+    </div>
+
+    <div class="sec">
+      <h2>Erfahrung</h2>
+      <div class="cv">
+        <div class="when num">seit 10/2024</div><div class="what"><b>Industrial Design (B.A.)</b><span>HTW Berlin</span></div>
+        <div class="when num">07/2022 – heute</div><div class="what"><b>Freiberuflicher Grip-Techniker</b><span>Technische Betreuung von Kamera- und Steuerungssystemen (Remote Heads und Kamerakräne), Abstimmung mit Teams und Kund:innen</span></div>
+        <div class="when num">07/2021 – 07/2022</div><div class="what"><b>Kamera-Grip-Techniker, ARRI Rental Berlin</b><span>Vorbereitung, Wartung und Optimierung des Equipments, Logistik für internationale Projekte</span></div>
+        <div class="when num">01/2019 – 07/2021</div><div class="what"><b>Freiberuflicher Kamera-Grip-Techniker</b><span>Aufbau und technische Betreuung ferngesteuerter Kamerasysteme an Hubschraubern und Fahrzeugen bei Filmdrehs</span></div>
+        <div class="when num">09/2015 – 12/2018</div><div class="what"><b>Kamera-Grip-Assistent / -Techniker, Dubai Film</b><span>Vorbereitung, Wartung und Betreuung ferngesteuerter Kamerasysteme bei Filmdrehs</span></div>
+        <div class="when num">2014</div><div class="what"><b>Ausbildung zum Rettungssanitäter</b><span>Österreichisches Rotes Kreuz, 9 Monate Zivildienst</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Gerade lerne ich mehr über</h2>
+      <ul class="clean narrow">
+        <li>Fertigungsgerechtes Design</li>
+        <li>Workflows automatisieren</li>
+        <li>Computational Design mit Grasshopper</li>
+        <li>KI-Workflows entdecken und dort einsetzen, wo sie wirklich weiterhelfen</li>
+        <li>KI-Workflows zur Erstellung von Animationen mit Blender und Google Flow</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>Sprachen</h2>
+      <p>Deutsch (Muttersprache), Englisch (fließend), Spanisch (Grundkenntnisse)</p>
+    </div>
+
+    <div class="sec">
+      <h2>Kontakt</h2>
+      <p class="contact"><a href="mailto:konstantin.weilinger@outlook.com">konstantin.weilinger@outlook.com</a></p>
+    </div>
+  </div>
+</section>
+
+<article class="view" id="v-gegenprobe">
+  <div class="wrap">
+    <header class="p-head">
+      <h1>Gegenprobe</h1>
+      <p class="kicker" style="margin-top:10px;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#009999;font-weight:600">Shaping the Future 2050: Interaktion ohne Bildschirm</p>
+      <p class="sub">Ein Feldgerät mit Edge-KI, an dem Menschen den KI-Vorschlag direkt an der Maschine prüfen und selbst entscheiden.</p>
+    </header>
+  </div>
+  <div class="full"><img src="img/g/concept.jpg" alt="Konzeptbild: dunkelblaues Feldgerät an einer Stahlsäule in einer Industrieanlage, mit vier senkrechten Flächen in Grün, Orange, Glas und geripptem Schwarz"></div>
+  <div class="wrap">
+    <p class="ai-note" style="font-size:13px;color:var(--muted);margin-top:10px">Erstes Produktkonzept, generiert mit Gemini.</p>
+    <div class="intro">
+      <div>
+        <p>Wie arbeiten Menschen im Jahr 2050 mit Industriegeräten, wenn es keinen Bildschirm mehr gibt? Gesucht ist eine neue Art der Interaktion zwischen Mensch, Maschine und KI.</p>
+      </div>
+      <dl class="meta">
+        <dt>Kontext</dt><dd>HTW Berlin × Siemens AG, WS 2026/27</dd>
+        <dt>Team</dt><dd>Einzelprojekt</dd>
+        <dt>Ergebnisse</dt><dd>Modell, Video, Poster</dd>
+        <dt>Status</dt><dd>In Arbeit, Endpräsentation im Februar 2027</dd>
+      </dl>
+    </div>
+    <section class="block">
+      <h4>Aufgabe</h4>
+      <p class="narrow">Zuerst ein Zukunftsszenario für 2050 entwerfen, dann darauf ein Interaktionskonzept mit Persona aufbauen. Am Ende stehen ein Modell, ein Video und ein Poster.</p>
+    </section>
+    <section class="block">
+      <h4>Trends</h4>
+      <p class="narrow">KI arbeitet immer eigenständiger, und der EU AI Act macht menschliche Aufsicht über KI zur Pflicht. Gleichzeitig fehlen Fachkräfte, und Cyberangriffe auf die Industrie nehmen zu.</p>
+    </section>
+    <section class="block">
+      <h4>Konzept</h4>
+      <p class="narrow">Nach dem Szenario und zwei ersten Konzepten konzentriere ich mich jetzt auf die Gegenprobe. Bei diesem Feldgerät mit Edge-KI zeigen drei unabhängige Sensoren durch Form und Oberfläche, ob sie sich einig sind. Der Mensch legt ein Handgerät an, prüft damit den KI-Vorschlag direkt am Feldgerät und entscheidet.</p>
+    </section>
+    <section class="block">
+      <h4>Nächste Schritte</h4>
+      <p class="narrow">CAD und Prototyp. Die Endpräsentation ist im Februar 2027.</p>
+    </section>
+    <p style="margin:clamp(48px,6vw,90px) 0 20px"><a href="#home">← Alle Projekte</a></p>
+  </div>
+</article>
+</main>
+
+
+<footer class="site-foot">
+  <span>© 2026 Konstantin Weilinger</span>
+  <span>Industrial Design · Berlin</span>
+</footer>
+
+<script>
+(function(){
+  var views={home:'v-home',bruxy:'v-bruxy',sweeper:'v-sweeper',handle:'v-handle',wheelchair:'v-wheelchair',about:'v-about',gegenprobe:'v-gegenprobe'};
+  function show(){
+    var h=(location.hash||'#home').slice(1);
+    if(h==='sweeper-edit') h='sweeper';
+    if(!views[h]) h='home';
+    for(var k in views){document.getElementById(views[k]).classList.toggle('active',k===h);}
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      var on=(a.dataset.nav===h)||(a.dataset.nav==='home'&&(h==='bruxy'||h==='sweeper'||h==='handle'||h==='wheelchair'||h==='gegenprobe'));
+      if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    if(h==='bruxy') initScrub();
+  }
+  window.addEventListener('hashchange',show);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-jump]'); if(!a) return;
+    e.preventDefault();
+    var t=document.getElementById(a.dataset.jump);
+    if(t) t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+
+  // exploded-view scrub with callouts on the last frame
+  var N=51, IW=1600, IH=900, frames=[], ready=false, cv, ctx, box, last=-1;
+  // x,y = part position in the 1600x900 frame; ax = label x; row = top/bot
+  var parts=[
+    {n:1, t:'In-Ear-Schalen mit Gel dazwischen', d:'Eine innere und eine äußere elastische Hülle bilden die Spitze, dazwischen liegt ein nicht komprimierbares, biokompatibles Gel. Druck auf die innere Hülle überträgt sich über das Gel gleichmäßig auf die äußere Hülle, die sich so an den individuellen Gehörgang anpasst.', m:'Medizinisches LSR oder hochelastisches TPU', pts:[[150,540],[380,545]], ax:170, row:'top'},
+    {n:2, t:'Drucksensor, erkennt das Knirschen', d:'Sitzt zwischen den Schalen. Wenn der Kiefer presst, verengt sich der Gehörgang, und der Sensor erfasst die Druckänderung.', x:270, y:540, ax:300, row:'bot'},
+    {n:8, t:'Vibrationsmotor für das Biofeedback', d:'Antwortet auf das Knirschen mit einer sanften Vibration, die den Kiefer entspannt, ohne zu wecken.', x:690, y:355, ax:420, row:'top'},
+    {n:9, t:'Akku', d:'Versorgt die Elektronik und wird über den Ladekontakt geladen.', x:805, y:420, ax:650, row:'top'},
+    {n:3, t:'Platine', d:'Verbindet Sensor, Motor, Akku und Mikrocontroller.', x:883, y:335, ax:880, row:'top'},
+    {n:7, t:'Mikrocontroller, verarbeitet lokal', d:'Verarbeitet die Sensordaten lokal im Gerät und löst die Vibration aus.', x:978, y:428, ax:1110, row:'top'},
+    {n:10, t:'Weiche Außenschale aus Elastomer', d:'Umschließt die Elektronik und liegt flach in der Ohrmuschel, sodass man auf der Seite schlafen kann.', x:1085, y:330, ax:1350, row:'top'},
+    {n:5, t:'Aufnahme für In-Ear-Schale und Bajonettverschluss', d:'Der In-Ear-Aufsatz rastet hier mit einer kurzen Drehung ein, ohne Werkzeug. Aufsätze lassen sich aus Hygienegründen tauschen.', x:472, y:545, ax:500, row:'bot'},
+    {n:4, t:'Kanüle, Kolben zur Gelverdrängung', d:'Ein Einstellrad außen dreht einen Feingewindestift, der die Kanüle nach vorne schiebt. Die Kanüle dehnt die enge innere Hülle, und das Gel gibt diesen Druck an die äußere Hülle weiter.', x:680, y:555, ax:700, row:'bot'},
+    {n:11, t:'Blaues Innenchassis, führt die Kanüle', d:'Hält die inneren Teile in Position und führt die Kanüle.', x:935, y:560, ax:900, row:'bot'},
+    {n:6, t:'Gewindestift, Drehung in Linearbewegung', d:'Wandelt die Drehung des Einstellrads in die Vorwärtsbewegung der Kanüle um.', x:1220, y:548, ax:1100, row:'bot'},
+    {n:12, t:'Einstellrad (POM, rastet ein)', d:'Durch Drehen wird eingestellt, wie stark sich der Aufsatz aufpumpt. Rasten halten die Einstellung.', m:'POM', x:1440, y:540, ax:1250, row:'bot'},
+    {n:13, t:'Ladekontakt aus Edelstahl', d:'Verbindet Bruxy mit dem Ladecase.', m:'Edelstahl', x:1515, y:555, ax:1440, row:'bot'}
+  ];
+  var BLX=150, BLY=690, BLW=1300;
+  function geom(){var cw=cv.clientWidth,ch=cv.clientHeight,s=Math.max(cw/IW,ch/IH);return{s:s,ox:(cw-IW*s)/2,oy:(ch-IH*s)/2,cw:cw,ch:ch};}
+  function layoutCallouts(){
+    var g=geom(), tx=document.getElementById('callText'), html='';
+    parts.forEach(function(p,k){
+      (p.pts||[[p.x,p.y]]).forEach(function(q,j){
+        html+='<button type="button" class="kmark" data-k="'+k+'" data-j="'+j+'" aria-expanded="false" aria-label="'+p.n+' '+p.t+'" style="left:'+(g.ox+q[0]*g.s)+'px;top:'+(g.oy+q[1]*g.s)+'px">'+p.n+'</button>';
+      });
+    });
+    tx.innerHTML=html;
+    var bl=document.getElementById('bLegend');
+    var bL=Math.max(24,g.ox+BLX*g.s); bl.style.left=bL+'px'; bl.style.top=(g.oy+BLY*g.s)+'px'; bl.style.width=Math.min(BLW*g.s,g.cw-bL-24)+'px';
+    bl.innerHTML=parts.map(function(p,k){return {p:p,k:k};}).sort(function(a,b){return a.p.n-b.p.n;}).map(function(o){return '<li data-k="'+o.k+'"><b>'+o.p.n+'</b>'+o.p.t+'</li>';}).join('');
+    bClose();
+  }
+  var bPinned=false, bHov=window.matchMedia&&window.matchMedia('(hover: hover)').matches;
+  function bPop(){return document.getElementById('bPop');}
+  function bClose(){var pp=bPop();if(!pp)return;pp.classList.remove('open','pinned');bPinned=false;document.querySelectorAll('#callText .kmark').forEach(function(b){b.setAttribute('aria-expanded','false');});document.querySelectorAll('#bLegend li').forEach(function(l){l.classList.remove('hl');});}
+  function bOpen(k,btn){
+    var p=parts[k], g=geom(), pp=bPop(); bClose();
+    pp.querySelector('h5').textContent=p.n+'  '+p.t; pp.querySelectorAll('p')[0].textContent=p.d||''; var mt=pp.querySelector('.mat'); mt.textContent=p.m?'Material: '+p.m:''; mt.style.display=p.m?'':'none';
+    var x=parseFloat(btn.style.left), y=parseFloat(btn.style.top);
+    pp.style.width='260px';
+    var left=x+24; if(left+270>g.cw) left=x-24-260; left=Math.max(8,left);
+    var ph=pp.offsetHeight||150, lim=g.oy+BLY*g.s-12, top=y-20; if(top+ph>lim) top=y-24-ph; top=Math.max(8,top);
+    pp.style.left=left+'px'; pp.style.top=top+'px'; pp.classList.add('open');
+    document.querySelectorAll('#callText .kmark[data-k="'+k+'"]').forEach(function(b){b.setAttribute('aria-expanded','true');});
+    var li=document.querySelector('#bLegend li[data-k="'+k+'"]'); if(li) li.classList.add('hl');
+  }
+  (function(){
+    var sc=document.getElementById('scrub');
+    sc.addEventListener('mouseover',function(e){if(!bHov||sc.classList.contains('editing'))return;var b=e.target.closest('#callText .kmark, #bLegend li');if(b&&b.tagName==='LI')b=document.querySelector('#callText .kmark[data-k="'+b.dataset.k+'"]');if(!b||bPinned)return;if(b.getAttribute('aria-expanded')==='true')return;bOpen(+b.dataset.k,b);});
+    sc.addEventListener('mouseout',function(e){if(!bHov||bPinned)return;var b=e.target.closest('#callText .kmark, #bLegend li');if(!b)return;var to=e.relatedTarget;if(to&&to.closest&&to.closest('#callText .kmark, #bLegend li')===b)return;bClose();});
+    sc.addEventListener('click',function(e){
+      if(sc.classList.contains('editing'))return;
+      var b=e.target.closest('#callText .kmark, #bLegend li');if(b&&b.tagName==='LI')b=document.querySelector('#callText .kmark[data-k="'+b.dataset.k+'"]');
+      if(b){var k=+b.dataset.k,open=b.getAttribute('aria-expanded')==='true'&&bPop().classList.contains('open');
+        if(open&&bPinned){bClose();}else{if(!open)bOpen(k,b);bPinned=true;bPop().classList.add('pinned');}e.stopPropagation();return;}
+      if(e.target.closest('.bpop button')||!e.target.closest('.bpop'))bClose();
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')bClose();});
+  })();
+  window.__bx={parts:parts,layout:function(){layoutCallouts();},geom:function(){return geom();}};
+  function draw(i){
+    var img=frames[i]; if(!img||!img.complete||!img.naturalWidth) return;
+    var cw=cv.clientWidth, ch=cv.clientHeight, dpr=Math.min(window.devicePixelRatio||1,2);
+    if(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);}
+    var s=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight);
+    var w=img.naturalWidth*s,h=img.naturalHeight*s;
+    ctx.drawImage(img,(cv.width-w)/2,(cv.height-h)/2,w,h);
+    last=i;
+    box.classList.toggle('done',i===N-1);
+  }
+  function onScroll(){
+    if(!document.getElementById('v-bruxy').classList.contains('active')) return;
+    var r=box.getBoundingClientRect(), total=box.offsetHeight-window.innerHeight;
+    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):1;
+    var i=Math.min(N-1,Math.round(Math.min(1,p/0.72)*(N-1)));
+    if(i!==last) draw(i);
+  }
+  function initScrub(){
+    if(ready){last=-1;layoutCallouts();onScroll();return;}
+    ready=true; cv=document.getElementById('scrubCanvas'); ctx=cv.getContext('2d'); box=document.getElementById('scrub');
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for(var i=1;i<=N;i++){
+      var im=new Image(); im.decoding='async';
+      im.src='img/b/x/'+(i<10?'0':'')+i+'.jpg';
+      frames.push(im);
+    }
+    var lm=document.getElementById('legendM');
+    lm.innerHTML=parts.map(function(p,k){return {p:p,k:k};}).sort(function(a,b){return a.p.n-b.p.n;}).map(function(o){return '<li data-k="'+o.k+'"><b>'+o.p.n+'</b> '+o.p.t+'</li>';}).join('');
+    layoutCallouts();
+    var first=reduce?N-1:0;
+    frames[first].onload=function(){draw(first);};
+    if(frames[first].complete) draw(first);
+    if(!reduce){window.addEventListener('scroll',onScroll,{passive:true});}
+    window.addEventListener('resize',function(){var l=last;last=-1;layoutCallouts();draw(l<0?first:l);});
+  }
+
+  // dim the dropped concepts once they scroll into view
+  (function(){
+    var els=document.querySelectorAll('.concepts .dropped');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('dim');});return;}
+    var io=new IntersectionObserver(function(ent){ent.forEach(function(e){if(e.isIntersecting){var t=e.target;setTimeout(function(){t.classList.add('dim');},400);io.unobserve(t);}});},{threshold:0.5});
+    els.forEach(function(e){io.observe(e);});
+  })();
+
+  // sweeper exploded view
+  (function(){
+    var box=document.getElementById('kscrub'); if(!box) return;
+    var cv=document.getElementById('kCanvas'), ctx=cv.getContext('2d'), N=61, IW=1600, IH=900, frames=[], last=-1, started=false;
+    var parts=[
+      {n:1,t:'Schiebebügel mit Griff',x:215,y:100,d:'Gebogenes Rohr mit weichem Griff. Höhe und Winkel lassen sich werkzeuglos verstellen, passend für jede Körpergröße.',m:'Aluminiumrohr, Elastomergriff'},
+      {n:2,t:'Hauptgehäuse',x:513,y:261,d:'Trägt und schützt alle Funktionsteile. Der grüne Hebel an der Seite stellt die Höhe der Seitenbürsten ein. Besteht aus mehreren Teilen.',m:'Spritzgegossener Kunststoff, schlagfest bei geringem Gewicht'},
+      {n:3,t:'Griff des Schmutzbehälters',x:143,y:342,d:'Griff zum Entriegeln und Öffnen des Schmutzbehälters.',m:''},
+      {n:4,t:'Schmutzbehälter',x:142,y:491,d:'Sammelt den groben Schmutz von der Bürstenwalze. Mit einer Hand entriegeln, herausziehen und leeren. Besteht aus mehreren Teilen.',m:'Spritzgegossener Kunststoff'},
+      {n:5,t:'Haupträder',x:201,y:643,d:'Beim Schieben drehen sich die Räder und treiben das ganze System an. Kein Akku, kein Motor.',m:'Kunststofffelge, Gummilauffläche'},
+      {n:6,t:'Antriebsachse',x:468,y:605,d:'Gibt die Drehung der Räder an das Getriebe weiter.',m:'Stahl'},
+      {n:7,t:'Kegelgetriebe mit Antriebsriemen',x:715,y:571,d:'Eine hohe Übersetzung dreht das Laufrad schnell genug, um an den Seitenbürsten Sog zu erzeugen, rein mechanisch.',m:''},
+      {n:8,t:'Filter',x:821,y:638,d:'Fängt den Feinstaub auf, bevor die Luft das Gehäuse verlässt. Lässt sich mit wenigen Handgriffen zum Reinigen herausnehmen und ist wiederverwendbar.',m:'Wiederverwendbares Filterelement in einem Kunststoffrahmen'},
+      {n:9,t:'Bürstenwalze',x:352,y:812,d:'Nimmt groben Schmutz auf und wirft ihn in den Schmutzbehälter.',m:''},
+      {n:10,t:'Seitenbürsten',x:819,y:738,d:'Kehren Schmutz aus Kanten und Ecken zur Mitte. Höhe und Anpressdruck passen sich dem Boden an.',m:'Modulare Bürstenköpfe, Borstenmaterial je nach Bodenart'},
+      {n:11,t:'Lenkrollen',x:595,y:815,d:'Kleine Räder, die auf dem Boden rollen und beim Fahren die Seitenbürsten antreiben.',m:'Lenkrollen aus Kunststoff'},
+      {n:12,t:'Schutzgitter',x:664,y:178,d:'Deckt die Öffnung oben am Hauptgehäuse ab und hält Finger und größere Gegenstände von den Teilen im Inneren fern.',m:'Metallgitter'},
+      {n:13,t:'Einstellknäufe für den Schiebebügel',x:666,y:488,d:'Knäufe auf beiden Seiten. Lösen, Höhe und Winkel des Schiebebügels einstellen, wieder festziehen. Ohne Werkzeug.',m:'Kunststoffknauf mit Metallgewinde'},
+      {n:14,t:'Antriebsriemen der Bürstenwalze',x:362,y:681,d:'Kleiner Riemen, der die Drehung vom Hauptrad abnimmt und die Bürstenwalze antreibt.',m:'Gummiriemen'},
+      {n:15,t:'Höhenhebel für die Seitenbürsten',x:515,y:333,d:'Gleitet in einer Rastnut am Gehäuse und stellt Höhe und Anpressdruck der Seitenbürsten für jeden Boden ein.',m:'Kunststoff'},
+      {n:16,t:'Staubabsaugung',x:745,y:392,d:'Der Staub entsteht an den Seitenbürsten, deshalb saugt das System genau dort. Das Schieben dreht das Laufrad mit maximaler Geschwindigkeit und erzeugt den Luftstrom rein mechanisch.',m:''}
+    ];
+    var LX=1080, LY=230;
+    function geom(){var cw=cv.clientWidth,ch=cv.clientHeight,s=Math.max(cw/IW,ch/IH);return{s:s,ox:(cw-IW*s)/2,oy:(ch-IH*s)/2};}
+    function layout(){
+      var g=geom(), m=document.getElementById('kMarks'), l=document.getElementById('kLegend');
+      m.innerHTML=parts.map(function(p,k){return (p.pts||[[p.x,p.y]]).map(function(q){return '<button type="button" class="kmark" data-k="'+k+'" aria-expanded="false" aria-label="'+p.n+' '+p.t+', show details" style="left:'+(g.ox+q[0]*g.s)+'px;top:'+(g.oy+q[1]*g.s)+'px">'+p.n+'</button>';}).join('');}).join('');
+      l.style.left=(g.ox+LX*g.s)+'px'; l.style.top=(g.oy+LY*g.s)+'px';
+      l.innerHTML=parts.map(function(p,k){return '<li data-k="'+k+'"><b>'+p.n+'</b>'+p.t+'</li>';}).join('');
+      var lw=l.offsetWidth; if(parseFloat(l.style.left)+lw>g.cw-24) l.style.left=Math.max(8,g.cw-24-lw)+'px';
+      closePop();
+    }
+    var pop=document.getElementById('kPop');
+    function closePop(){pop.classList.remove('open');document.querySelectorAll('#kMarks .kmark').forEach(function(b){b.setAttribute('aria-expanded','false');});}
+    function openPop(k){
+      var p=parts[k], g=geom(), btns=document.querySelectorAll('#kMarks .kmark[data-k="'+k+'"]');
+      closePop(); pop.querySelector('h5').textContent=p.n+'  '+p.t; pop.querySelectorAll('p')[0].textContent=p.d; var mt=pop.querySelector('.mat'); mt.textContent=p.m?'Material: '+p.m:''; mt.style.display=p.m?'':'none';
+      var x=g.ox+p.x*g.s, y=g.oy+p.y*g.s, W=cv.clientWidth, H=cv.clientHeight;
+      var left=x+24; if(left+270>W) left=x-24-260; left=Math.max(8,left);
+      var top=y-20; if(top+170>H) top=H-180; top=Math.max(8,top);
+      pop.style.left=left+'px'; pop.style.top=top+'px'; pop.classList.add('open'); btns.forEach(function(b){b.setAttribute('aria-expanded','true');});
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.kmark, .klegend li'); 
+      if(b){var k=+b.dataset.k; if(pop.classList.contains('open')&&b.getAttribute('aria-expanded')==='true'){closePop();}else{openPop(k);} e.stopPropagation(); return;}
+      if(e.target.closest('.kpop button')||!e.target.closest('.kpop')) closePop();
+    });
+    var pinned=false, hov=window.matchMedia&&window.matchMedia('(hover: hover)').matches;
+    box.addEventListener('mouseover',function(e){if(!hov||box.classList.contains('editing'))return;var b=e.target.closest('.kmark, .klegend li');if(!b)return;var k=+b.dataset.k;if(b.getAttribute('aria-expanded')==='true'&&pop.classList.contains('open'))return;pinned=false;openPop(k);});
+    box.addEventListener('mouseout',function(e){if(!hov||pinned)return;var b=e.target.closest('.kmark, .klegend li');if(!b)return;var to=e.relatedTarget;if(to&&(to.closest&&(to.closest('.kmark')===b||to.closest('.klegend li')===b)))return;closePop();});
+    box.addEventListener('click',function(e){var b=e.target.closest('.kmark, .klegend li');if(!b||!hov||box.classList.contains('editing'))return;if(pop.classList.contains('open')&&b.getAttribute('aria-expanded')==='true'&&!pinned){pinned=true;e.stopPropagation();}else if(pinned&&b.getAttribute('aria-expanded')==='true'){pinned=false;}},true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape') closePop();});
+    function draw(i){
+      var img=frames[i]; if(!img||!img.complete||!img.naturalWidth) return;
+      var dpr=Math.min(window.devicePixelRatio||1,2), cw=cv.clientWidth, ch=cv.clientHeight;
+      if(cv.width!==Math.round(cw*dpr)||cv.height!==Math.round(ch*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);layout();}
+      var s=Math.max(cv.width/img.naturalWidth,cv.height/img.naturalHeight), w=img.naturalWidth*s, h=img.naturalHeight*s;
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(img,(cv.width-w)/2,(cv.height-h)/2,w,h); last=i; box.classList.toggle('done',i===N-1); if(i!==N-1) closePop();
+    }
+    function onScroll(){
+      if(!document.getElementById('v-sweeper').classList.contains('active')) return;
+      var r=box.getBoundingClientRect(), total=box.offsetHeight-window.innerHeight;
+      var p=total>0?Math.min(1,Math.max(0,-r.top/total)):1;
+      var i=Math.min(N-1,Math.round(Math.min(1,p/0.72)*(N-1))); if(i!==last) draw(i);
+    }
+    function init(){
+      if(started){last=-1;layout();onScroll();return;} started=true;
+      var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for(var i=1;i<=N;i++){var im=new Image();im.decoding='async';im.src='img/k/x3/'+(i<10?'0':'')+i+'.jpg';frames.push(im);}
+      document.getElementById('kLegendM').innerHTML=parts.map(function(p){return '<li><b>'+p.n+'</b> '+p.t+'</li>';}).join('');
+      layout(); var first=reduce?N-1:0; frames[first].onload=function(){draw(first);}; if(frames[first].complete) draw(first);
+      if(!reduce) window.addEventListener('scroll',onScroll,{passive:true});
+      window.addEventListener('resize',function(){var l=last;last=-1;layout();draw(l<0?first:l);});
+    }
+    var EDIT=false, edPanel=null;
+    function setupEdit(){
+      EDIT=true; box.classList.add('editing');
+      edPanel=document.createElement('div'); edPanel.className='kedit';
+      edPanel.innerHTML='<b>Edit mode</b><span>Drag the numbers, then copy the positions and send them to Claude.</span><textarea readonly rows="6"></textarea><button type="button">Copy positions</button>';
+      box.querySelector('.stick').appendChild(edPanel);
+      edPanel.querySelector('button').addEventListener('click',function(){var t=edPanel.querySelector('textarea');t.select();
+        (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){edPanel.querySelector('button').textContent='Copied';},function(){document.execCommand&&document.execCommand('copy');edPanel.querySelector('button').textContent='Copied';});});
+      dump();
+      var drag=null;
+      box.addEventListener('pointerdown',function(e){var b=e.target.closest('.kmark');if(!b||!box.classList.contains('editing'))return;e.preventDefault();e.stopPropagation();drag={b:b,k:+b.dataset.k};b.setPointerCapture(e.pointerId);},true);
+      box.addEventListener('pointermove',function(e){if(!drag)return;var g=geom(),r=cv.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;
+        drag.b.style.left=x+'px';drag.b.style.top=y+'px';var p=parts[drag.k];p.x=Math.round((x-g.ox)/g.s);p.y=Math.round((y-g.oy)/g.s);if(p.pts) p.pts=[[p.x,p.y]];dump();},true);
+      box.addEventListener('pointerup',function(e){if(drag){drag=null;e.stopPropagation();}},true);
+      box.addEventListener('click',function(e){if(box.classList.contains('editing')&&e.target.closest('.kmark')){e.stopPropagation();e.preventDefault();}},true);
+    }
+    function dump(){if(!edPanel)return;edPanel.querySelector('textarea').value=parts.map(function(p){return p.n+': x='+p.x+', y='+p.y;}).join('\n');edPanel.querySelector('button').textContent='Copy positions';}
+    function route(){var ed=location.hash==='#sweeper-edit';box.classList.toggle('editing',ed&&EDIT);if(edPanel)edPanel.style.display=ed?'':'none';if(location.hash==='#sweeper'||location.hash==='#sweeper-edit'){setTimeout(function(){init();if(location.hash==='#sweeper-edit'&&!EDIT)setupEdit();},50);}}
+    window.addEventListener('hashchange',route); route();
+    document.addEventListener('keydown',function(e){if((e.key==='E'||e.key==='e')&&e.shiftKey&&document.getElementById('v-sweeper').offsetParent!==null){init();var on=!EDIT||!box.classList.contains('editing');if(!EDIT)setupEdit();box.classList.toggle('editing',on);edPanel.style.display=on?'':'none';}});
+  })();
+
+  // brush lever: slide the green knob
+  (function(){
+    var d=document.getElementById('leverDemo'); if(!d) return;
+    var k=d.querySelector('.ld-knob'), st=d.querySelector('.ld-state'), L=70.6, R=79.6, drag=null;
+    function set(up){d.classList.toggle('up',up);k.style.left='';k.setAttribute('aria-checked',up?'true':'false');
+      k.setAttribute('aria-label','Green lever: brushes '+(up?'up':'down')+'. Slide or press to '+(up?'lower':'raise')+' the brushes');
+      st.textContent=up?'Bürsten oben':'Bürsten unten';}
+    k.addEventListener('pointerdown',function(e){d.classList.add('dragging','touched');drag={x:e.clientX,moved:false};k.setPointerCapture(e.pointerId);});
+    k.addEventListener('pointermove',function(e){if(!drag)return;var r=d.getBoundingClientRect();var pct=(e.clientX-r.left)/r.width*100;pct=Math.max(L,Math.min(R,pct));
+      if(Math.abs(e.clientX-drag.x)>3)drag.moved=true;k.style.left=pct+'%';d.classList.toggle('up',pct>(L+R)/2);});
+    k.addEventListener('pointerup',function(){if(!drag)return;d.classList.remove('dragging');var up=d.classList.contains('up');if(!drag.moved)up=!up;drag=null;set(up);});
+    k.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){set(true);e.preventDefault();}if(e.key==='ArrowLeft'){set(false);e.preventDefault();}
+      if(e.key==='Enter'||e.key===' '){set(!d.classList.contains('up'));e.preventDefault();}d.classList.add('touched');});
+  })();
+
+  // colour options: click to bring one forward
+  document.querySelectorAll('.heroes').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var on=b.getAttribute('aria-pressed')!=='true';
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+      if(on) b.setAttribute('aria-pressed','true');
+      g.classList.toggle('has-active',on);
+    });
+  });
+
+  // 45-degree product viewers
+  document.querySelectorAll('.spin').forEach(function(el){
+    var angles=[0,45,90,135,180,225,270,315], k=0, dir=el.dataset.dir, name=el.dataset.name,
+        img=el.querySelector('.spin-img'), deg=el.querySelector('.spin-deg'), dots=el.parentNode.querySelector('.spin-dots');
+    function src(a){return dir+('00'+a).slice(-3)+'.jpg';}
+    angles.forEach(function(a){var p=new Image();p.src=src(a);});
+    dots.innerHTML=angles.map(function(a,i){return '<button type="button" aria-label="'+a+' degrees" data-i="'+i+'"></button>';}).join('');
+    function set(i){k=(i+angles.length)%angles.length;var a=angles[k];img.src=src(a);img.alt=name+' render, '+a+' degrees';deg.textContent=a+'°';
+      dots.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===k?'true':'false');});}
+    el.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();set(k-1);});
+    el.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();set(k+1);});
+    dots.addEventListener('click',function(e){var b=e.target.closest('button');if(b) set(+b.dataset.i);});
+    el.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){set(k-1);e.preventDefault();}if(e.key==='ArrowRight'){set(k+1);e.preventDefault();}});
+    var sx=null, moved=false;
+    el.addEventListener('pointerdown',function(e){if(e.target.closest('.spin-btn'))return;sx=e.clientX;moved=false;});
+    window.addEventListener('pointermove',function(e){if(sx===null)return;var d=e.clientX-sx;if(Math.abs(d)>50){set(k+(d<0?1:-1));sx=e.clientX;moved=true;}});
+    window.addEventListener('pointerup',function(e){if(sx!==null&&!moved&&el.contains(e.target)&&!e.target.closest('.spin-btn')){set(k+1);}sx=null;});
+    set(0);
+  });
+
+  show();
+})();
+
+  // bayonet arrows (data-driven, editable with Shift+E on the Bruxy page)
+  (function(){
+    var svgs=[].slice.call(document.querySelectorAll('svg.arw')), panel=null, on=false;
+    function pts(sv){return sv.dataset.a.split(' ').map(function(q){return q.split(',').map(Number);});}
+    function draw(sv){var P=pts(sv),S=P[0],C=P[1],E=P[2];
+      var dx=E[0]-C[0],dy=E[1]-C[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,h=24,w=10;
+      var B=[E[0]-ux*h,E[1]-uy*h],head=[E,[B[0]-uy*w,B[1]+ux*w],[B[0]+uy*w,B[1]-ux*w]].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' ');
+      var d='M'+S+' Q'+C+' '+B[0].toFixed(1)+','+B[1].toFixed(1);
+      sv.innerHTML='<g stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/><polygon points="'+head+'" fill="#fff"/></g><path d="'+d+'" fill="none" stroke="#1b1d22" stroke-width="3.5" stroke-linecap="round"/><polygon points="'+head+'" fill="#1b1d22"/>';}
+    svgs.forEach(draw);
+    function dump(){if(!panel)return;var bx=window.__bx,ml=bx?bx.parts.map(function(p){return 'Nr '+p.n+': '+(p.pts?p.pts.map(String).join(' / '):p.x+','+p.y);}):[];panel.querySelector('textarea').value=ml.concat(svgs.map(function(sv,i){var P=pts(sv);return 'Arrow '+(i+1)+': start '+P[0]+' | curve '+P[1]+' | tip '+P[2];})).join('\n');panel.querySelector('button').textContent='Copy positions';}
+    function place(sv){var P=pts(sv);[].slice.call(sv.parentNode.querySelectorAll('.ah')).forEach(function(hd,j){hd.style.left=(P[j][0]/1460*100)+'%';hd.style.top=(sv.getBoundingClientRect().height*P[j][1]/882)+'px';});}
+    function build(){
+      panel=document.createElement('div');panel.className='aedit';
+      panel.innerHTML='<b>Edit Bruxy</b><span>Drag the numbers in the exploded view and the arrow circles (start, curve dashed, tip). Then copy and send to Claude.</span><textarea readonly rows="6"></textarea><button type="button">Copy positions</button>';
+      document.body.appendChild(panel);
+      panel.querySelector('button').addEventListener('click',function(){var t=panel.querySelector('textarea');t.select();var b=this;(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied';},function(){try{document.execCommand('copy');b.textContent='Copied';}catch(e){}});});
+      svgs.forEach(function(sv){
+        ['s','c','e'].forEach(function(cl,j){var hd=document.createElement('div');hd.className='ah '+cl;sv.parentNode.appendChild(hd);
+          hd.addEventListener('pointerdown',function(e){e.preventDefault();hd.setPointerCapture(e.pointerId);hd.dataset.drag=1;});
+          hd.addEventListener('pointermove',function(e){if(!hd.dataset.drag)return;var r=sv.getBoundingClientRect();
+            var x=Math.round((e.clientX-r.left)/r.width*1460),y=Math.round((e.clientY-r.top)/r.height*882);
+            var P=pts(sv);P[j]=[x,y];sv.dataset.a=P.map(String).join(' ');draw(sv);place(sv);dump();});
+          hd.addEventListener('pointerup',function(){delete hd.dataset.drag;});
+        });place(sv);});
+      window.addEventListener('resize',function(){if(on)svgs.forEach(place);});
+      var sc=document.getElementById('scrub'),drag=null;
+      sc.addEventListener('pointerdown',function(e){if(!on)return;var b=e.target.closest('#callText .kmark');if(!b)return;e.preventDefault();e.stopPropagation();drag=b;b.setPointerCapture(e.pointerId);},true);
+      sc.addEventListener('pointermove',function(e){if(!drag)return;var c=document.getElementById('scrubCanvas').getBoundingClientRect(),g=window.__bx.geom(),x=e.clientX-c.left,y=e.clientY-c.top;
+        drag.style.left=x+'px';drag.style.top=y+'px';var p=window.__bx.parts[+drag.dataset.k],X=Math.round((x-g.ox)/g.s),Y=Math.round((y-g.oy)/g.s);
+        if(p.pts){p.pts[+drag.dataset.j]=[X,Y];}else{p.x=X;p.y=Y;}dump();},true);
+      sc.addEventListener('pointerup',function(){drag=null;},true);
+      dump();
+    }
+    document.addEventListener('keydown',function(e){if(!(e.shiftKey&&(e.key==='E'||e.key==='e')))return;var v=document.getElementById('v-bruxy');if(!v||v.offsetParent===null)return;
+      if(!panel)build();on=!on;panel.style.display=on?'':'none';document.getElementById('scrub').classList.toggle('editing',on);document.querySelectorAll('.arrowed .ah').forEach(function(h){h.style.display=on?'':'none';});if(on)svgs.forEach(place);});
+  })();
+
+  // push bar: loosen the knob, then move the handle
+  (function(){
+    var d=document.getElementById('pbDemo'); if(!d) return;
+    var knob=d.querySelector('.pb-knob'), arrow=knob.querySelector('svg'), grip=d.querySelector('.pb-grip'), st=d.querySelector('.pb-state'), reset=d.querySelector('.pb-reset');
+    // handle position per state, % of image (low, mid, high)
+    var P={low:[69.3,14.6],mid:[65.6,10.6],high:[67.7,7.0]}, ORDER=['low','mid','high'], cur='low', rot=0, kd=null, gd=null, t=null;
+    function show(s){d.querySelectorAll('img').forEach(function(im){var on=im.dataset.s===s;im.classList.toggle('on',on);im.setAttribute('aria-hidden',on?'false':'true');});}
+    function place(s){grip.style.left=P[s][0]+'%';grip.style.top=P[s][1]+'%';grip.setAttribute('aria-label','Push bar handle, '+s+' position. Drag up or down, or use the arrow keys');}
+    function open(){if(d.classList.contains('opened'))return;d.classList.add('opened');show('open');st.textContent='Knauf gelöst';
+      t=setTimeout(function(){d.classList.add('stage2');cur='low';show('low');place('low');st.textContent='Griff ziehen, um den Schiebebügel zu verstellen';},900);}
+    function setPos(s){cur=s;show(s);place(s);st.textContent='Schiebebügel: '+({low:'tief',mid:'mittel',high:'hoch'})[s];}
+    function restart(){clearTimeout(t);d.classList.remove('opened','stage2');rot=0;arrow.style.transform='';show('closed');st.textContent='Knauf gegen den Uhrzeigersinn drehen, um ihn zu lösen';}
+    function ang(e){var r=knob.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;}
+    knob.addEventListener('pointerdown',function(e){e.preventDefault();knob.setPointerCapture(e.pointerId);kd={a:ang(e),moved:0};});
+    knob.addEventListener('pointermove',function(e){if(!kd)return;var a=ang(e),da=a-kd.a;if(da>180)da-=360;if(da<-180)da+=360;kd.a=a;kd.moved+=Math.abs(da);if(da<0)rot+=-da;
+      arrow.style.transform='rotate('+(-rot)+'deg)';if(rot>=220){kd=null;open();}});
+    knob.addEventListener('pointerup',function(){if(kd&&kd.moved<8)open();kd=null;});
+    knob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){open();e.preventDefault();}});
+    grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);d.classList.add('dragging');gd=true;});
+    grip.addEventListener('pointermove',function(e){if(!gd)return;var r=d.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*100,x=(e.clientX-r.left)/r.width*100;
+      grip.style.top=Math.max(4,Math.min(18,y))+'%';grip.style.left=Math.max(62,Math.min(72,x))+'%';
+      var best=cur,bd=1e9;ORDER.forEach(function(s){var dd=Math.abs(P[s][1]-y);if(dd<bd){bd=dd;best=s;}});if(best!==cur){cur=best;show(best);st.textContent='Schiebebügel: '+({low:'tief',mid:'mittel',high:'hoch'})[best];}});
+    grip.addEventListener('pointerup',function(){if(!gd)return;gd=null;d.classList.remove('dragging');setPos(cur);});
+    grip.addEventListener('keydown',function(e){var i=ORDER.indexOf(cur);if(e.key==='ArrowUp'&&i<2){setPos(ORDER[i+1]);e.preventDefault();}if(e.key==='ArrowDown'&&i>0){setPos(ORDER[i-1]);e.preventDefault();}});
+    reset.addEventListener('click',restart);
+  })();
+
+  // dirt bin: press the latch on top, bin unlocks and slides out
+  (function(){
+    var d=document.getElementById('binDemo'); if(!d) return;
+    var latch=d.querySelector('.bin-grip'), st=d.querySelector('.pb-state'), reset=d.querySelector('.pb-reset'), t=null;
+    function show(s){d.querySelectorAll('img').forEach(function(im){var on=im.dataset.s===s;im.classList.toggle('on',on);im.setAttribute('aria-hidden',on?'false':'true');});}
+    function go(){if(d.classList.contains('done'))return;d.classList.add('done');show('unlocked');st.textContent='Hebel offen';
+      t=setTimeout(function(){show('out');st.textContent='Behälter draußen, bereit zum Leeren';},900);}
+    latch.addEventListener('click',go);
+    reset.addEventListener('click',function(){clearTimeout(t);d.classList.remove('done');show('locked');st.textContent='Grünen Hebel drücken, um den Behälter zu entriegeln';});
+  })();
+
+  // wheelchair battery: push it in, then press release to take it out again
+  (function(){
+    var d=document.getElementById('batDemo'); if(!d) return;
+    var grip=d.querySelector('.bat-grip'), rel=d.querySelector('.bat-release'), st=d.querySelector('.pb-state');
+    var A=[38.3,46.5], B=[31,40.5], gd=null, t=null;
+    function show(s){d.querySelectorAll('img').forEach(function(im){var on=im.dataset.s===s;im.classList.toggle('on',on);im.setAttribute('aria-hidden',on?'false':'true');});}
+    function home(){grip.style.left=A[0]+'%';grip.style.top=A[1]+'%';}
+    function setIn(){d.dataset.state='in';show('in');st.textContent='Akku drin. Entriegelungsknopf drücken, um ihn herauszunehmen';}
+    function setOut(){d.dataset.state='out';home();show('out');st.textContent='Akku hineinschieben';}
+    grip.addEventListener('pointerdown',function(e){e.preventDefault();grip.setPointerCapture(e.pointerId);d.classList.add('dragging');gd={x:e.clientX,y:e.clientY,moved:false,t:0};});
+    grip.addEventListener('pointermove',function(e){if(!gd)return;var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+      if(Math.abs(e.clientX-gd.x)+Math.abs(e.clientY-gd.y)>4)gd.moved=true;
+      var vx=B[0]-A[0],vy=B[1]-A[1],tt=((x-A[0])*vx+(y-A[1])*vy)/(vx*vx+vy*vy);tt=Math.max(0,Math.min(1,tt));
+      grip.style.left=(A[0]+vx*tt)+'%';grip.style.top=(A[1]+vy*tt)+'%';gd.t=tt;});
+    grip.addEventListener('pointerup',function(){if(!gd)return;d.classList.remove('dragging');var go=!gd.moved||gd.t>0.5;gd=null;if(go)setIn();else home();});
+    grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){setIn();e.preventDefault();}});
+    rel.addEventListener('click',function(){clearTimeout(t);d.dataset.state='push';show('push');st.textContent='Entriegelt';t=setTimeout(setOut,800);});
+  })();
+
+
+  // wheelchair battery callouts (data-driven, Shift+E to edit)
+  (function(){
+    var d=document.getElementById('batDemo'); if(!d) return;
+    var C=[
+      {state:'out', label:'Führungsschienen', p:[629,486], l:[899,787]},
+      {state:'out', label:'Ladestandsanzeige am Akku', p:[752,559], l:[999,715]},
+      {state:'in',  label:'Entriegelungsknopf', p:[616,377], l:[1110,300]}
+    ];
+    var NS='http://www.w3.org/2000/svg', svg=d.querySelector('.bat-callouts'), panel=null, on=false;
+    function draw(){
+      ['out','in'].forEach(function(st){var g=svg.querySelector('.bco-'+st);g.innerHTML='';
+        C.forEach(function(c){if(c.state!==st)return;
+          var ex=c.l[0]-220, pl=document.createElementNS(NS,'polyline');pl.setAttribute('points',c.p+' '+ex+','+c.l[1]+' '+c.l);g.appendChild(pl);
+          var ci=document.createElementNS(NS,'circle');ci.setAttribute('cx',c.p[0]);ci.setAttribute('cy',c.p[1]);ci.setAttribute('r',4);g.appendChild(ci);
+          var tx=document.createElementNS(NS,'text');tx.setAttribute('x',c.l[0]+12);tx.setAttribute('y',c.l[1]+6);tx.textContent=c.label;g.appendChild(tx);});});
+      handles();dump();}
+    var H=[];
+    function handles(){if(!H.length)return;H.forEach(function(h){var c=C[h.i],q=c[h.k];h.el.style.left=(q[0]/16)+'%';h.el.style.top=(q[1]/9)+'%';h.el.classList.toggle('on',d.dataset.state===c.state);});}
+    function dump(){if(!panel)return;panel.querySelector('textarea').value=C.map(function(c){return c.label+': point '+c.p+' | label '+c.l;}).join('\n');panel.querySelector('button').textContent='Copy positions';}
+    function build(){
+      C.forEach(function(c,i){['p','l'].forEach(function(k){var el=document.createElement('div');el.className='bat-h'+(k==='l'?' lab':'');d.appendChild(el);var h={el:el,i:i,k:k};H.push(h);
+        el.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();el.setPointerCapture(e.pointerId);h.drag=1;});
+        el.addEventListener('pointermove',function(e){if(!h.drag)return;var r=d.getBoundingClientRect();C[i][k]=[Math.round((e.clientX-r.left)/r.width*1600),Math.round((e.clientY-r.top)/r.height*900)];draw();});
+        el.addEventListener('pointerup',function(){h.drag=0;});});});
+      panel=document.createElement('div');panel.className='aedit';
+      panel.innerHTML='<b>Edit battery lines</b><span>Drag the solid circle (point on the part) and the dashed circle (start of the label). Push the battery in to edit the release button line. Then copy and send to Claude.</span><textarea readonly rows="4"></textarea><button type="button">Copy positions</button>';
+      document.body.appendChild(panel);
+      panel.querySelector('button').addEventListener('click',function(){var t=panel.querySelector('textarea');t.select();var b=this;(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied';},function(){try{document.execCommand('copy');b.textContent='Copied';}catch(e){}});});
+      new MutationObserver(handles).observe(d,{attributes:true,attributeFilter:['data-state']});
+    }
+    document.addEventListener('keydown',function(e){if(!(e.shiftKey&&(e.key==='E'||e.key==='e')))return;var v=document.getElementById('v-wheelchair');if(!v||v.offsetParent===null)return;
+      if(!panel)build();on=!on;d.classList.toggle('editing',on);panel.style.display=on?'':'none';draw();});
+    draw();
+  })();
+
+  // wheelchair seating positions
+  (function(){
+    var st=document.getElementById('adjDemo'); if(!st) return;
+    var btns=document.querySelectorAll('.adj-btns button');
+    btns.forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.s;
+      st.querySelectorAll('img').forEach(function(im){var on=im.dataset.s===s;im.classList.toggle('on',on);im.setAttribute('aria-hidden',on?'false':'true');});
+      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
+    var cur='feet';
+    function go(s){cur=s;var b=document.querySelector('.adj-btns button[data-s="'+s+'"]');if(b)b.click();
+      var bk=st.querySelector('.adj-hot[data-h="back"]');if(bk){bk.style.left=s==='back'?'58%':'56%';bk.style.top=s==='back'?'44%':'40%';}}
+    btns.forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.s;});});
+    st.querySelectorAll('.adj-hot').forEach(function(h){h.addEventListener('click',function(){
+      if(h.dataset.h==='feet'){go(cur==='feet'?'straight':'feet');}
+      else{go(cur==='back'?'straight':'back');}});});
+  })();
+</script>
+</body>
+</html>
