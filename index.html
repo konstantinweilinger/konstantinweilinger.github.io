@@ -1233,17 +1233,33 @@ svg.callouts circle{fill:#1b1d22;stroke:none}
     <p style="margin:clamp(48px,6vw,90px) 0 20px"><a href="#home">← All projects</a></p>
   </div>
 </article>
+<article class="view" id="v-impressum">
+  <div class="wrap" style="max-width:760px;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(60px,8vw,120px)">
+    <h1 style="font-size:clamp(36px,5vw,56px)">Legal notice</h1>
+    <p style="margin-top:24px"><b>Information according to § 5 DDG (German Digital Services Act)</b><br>Konstantin Weilinger<br>Kollwitzstraße 16<br>10405 Berlin<br>Germany</p>
+    <p style="margin-top:18px"><b>Contact</b><br>E-Mail: <a href="mailto:konstantin.weilinger@outlook.com">konstantin.weilinger@outlook.com</a><br>Phone: +49 174 7108881</p>
+    <p style="margin-top:18px"><b>Responsible for the content according to § 18 (2) MStV</b><br>Konstantin Weilinger, address as above</p>
+    <h2 style="font-size:24px;margin-top:48px">Privacy policy</h2>
+    <p style="margin-top:14px"><b>Controller</b><br>Konstantin Weilinger, address and contact as above.</p>
+    <p style="margin-top:14px"><b>Hosting</b><br>This website is hosted on GitHub Pages by GitHub, Inc. (San Francisco, USA). When you visit the site, GitHub processes technically necessary data such as your IP address, date and time and the content requested, in order to deliver and secure the website. The legal basis is my legitimate interest in a secure, working website (Art. 6 (1) (f) GDPR).</p>
+    <p style="margin-top:14px"><b>Fonts</b><br>Fonts are loaded from Google Fonts (Google Ireland Ltd.). Your IP address is transmitted to Google in the process (Art. 6 (1) (f) GDPR).</p>
+    <p style="margin-top:14px"><b>No cookies, no tracking</b><br>This website sets no cookies and uses no analytics or tracking services.</p>
+    <p style="margin-top:14px"><b>Contact by email</b><br>If you write to me, I use your details only to answer your enquiry.</p>
+    <p style="margin-top:14px"><b>Your rights</b><br>You have the right to access, rectification, erasure and restriction of processing of your data, to data portability and to object. You can also lodge a complaint with a data protection supervisory authority.</p>
+    <p style="margin-top:40px"><a href="#home">← Back to projects</a></p>
+  </div>
+</article>
 </main>
 
 
 <footer class="site-foot">
   <span>© 2026 Konstantin Weilinger</span>
-  <span>Industrial Design · Berlin</span>
+  <span>Industrial Design · Berlin · <a href="#impressum">Legal notice &amp; privacy</a></span>
 </footer>
 
 <script>
 (function(){
-  var views={home:'v-home',bruxy:'v-bruxy',sweeper:'v-sweeper',handle:'v-handle',wheelchair:'v-wheelchair',about:'v-about',gegenprobe:'v-gegenprobe'};
+  var views={home:'v-home',bruxy:'v-bruxy',sweeper:'v-sweeper',handle:'v-handle',wheelchair:'v-wheelchair',about:'v-about',gegenprobe:'v-gegenprobe',impressum:'v-impressum'};
   function show(){
     var h=(location.hash||'#home').slice(1);
     if(h==='sweeper-edit') h='sweeper';

@@ -1233,17 +1233,33 @@ svg.callouts circle{fill:#1b1d22;stroke:none}
     <p style="margin:clamp(48px,6vw,90px) 0 20px"><a href="#home">← Alle Projekte</a></p>
   </div>
 </article>
+<article class="view" id="v-impressum">
+  <div class="wrap" style="max-width:760px;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(60px,8vw,120px)">
+    <h1 style="font-size:clamp(36px,5vw,56px)">Impressum</h1>
+    <p style="margin-top:24px"><b>Angaben gemäß § 5 DDG</b><br>Konstantin Weilinger<br>Kollwitzstraße 16<br>10405 Berlin<br>Deutschland</p>
+    <p style="margin-top:18px"><b>Kontakt</b><br>E-Mail: <a href="mailto:konstantin.weilinger@outlook.com">konstantin.weilinger@outlook.com</a><br>Telefon: +49 174 7108881</p>
+    <p style="margin-top:18px"><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Konstantin Weilinger, Anschrift wie oben</p>
+    <h2 style="font-size:24px;margin-top:48px">Datenschutz</h2>
+    <p style="margin-top:14px"><b>Verantwortlicher</b><br>Konstantin Weilinger, Anschrift und Kontakt wie oben.</p>
+    <p style="margin-top:14px"><b>Hosting</b><br>Diese Website wird über GitHub Pages der GitHub, Inc. (San Francisco, USA) gehostet. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit sowie den aufgerufenen Inhalt, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p style="margin-top:14px"><b>Schriftarten</b><br>Für die Darstellung werden Schriften von Google Fonts (Google Ireland Ltd.) geladen. Dabei wird Ihre IP-Adresse an Google übertragen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p style="margin-top:14px"><b>Keine Cookies, kein Tracking</b><br>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>
+    <p style="margin-top:14px"><b>Kontakt per E-Mail</b><br>Wenn Sie mir schreiben, verwende ich Ihre Angaben nur, um Ihre Anfrage zu beantworten.</p>
+    <p style="margin-top:14px"><b>Ihre Rechte</b><br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit und auf Widerspruch. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+    <p style="margin-top:40px"><a href="#home">← Zurück zu den Projekten</a></p>
+  </div>
+</article>
 </main>
 
 
 <footer class="site-foot">
   <span>© 2026 Konstantin Weilinger</span>
-  <span>Industrial Design · Berlin</span>
+  <span>Industrial Design · Berlin · <a href="#impressum">Impressum &amp; Datenschutz</a></span>
 </footer>
 
 <script>
 (function(){
-  var views={home:'v-home',bruxy:'v-bruxy',sweeper:'v-sweeper',handle:'v-handle',wheelchair:'v-wheelchair',about:'v-about',gegenprobe:'v-gegenprobe'};
+  var views={home:'v-home',bruxy:'v-bruxy',sweeper:'v-sweeper',handle:'v-handle',wheelchair:'v-wheelchair',about:'v-about',gegenprobe:'v-gegenprobe',impressum:'v-impressum'};
   function show(){
     var h=(location.hash||'#home').slice(1);
     if(h==='sweeper-edit') h='sweeper';
